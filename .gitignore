@@ -46,3 +46,12 @@ app.*.map.json
 
 # Widget Preview related
 .widget_preview/
+
+# Secrets and signing
+.env
+*.jks
+*.keystore
+android/key.properties
+
+# Machine-specific
+android/local.properties
