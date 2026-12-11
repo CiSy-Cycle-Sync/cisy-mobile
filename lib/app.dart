@@ -1,3 +1,6 @@
+import "package:cisy_mobile/ui/auth/view_models/login_view_model.dart";
+import "package:cisy_mobile/ui/auth/view_models/signup_view_model.dart";
+import "package:cisy_mobile/ui/auth/widgets/auth_screen.dart";
 import "package:cisy_mobile/ui/core/themes/app_theme.dart";
 import "package:material_ui/material_ui.dart";
 import "ui/calendar/calendar_view_model.dart";
@@ -14,7 +17,8 @@ class CisyApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       scrollBehavior: const NoStretchScroll(),
       theme: AppTheme.light,
-      home: CalendarScreen(viewModel: calendarViewModel)
+      home: AuthScreen(loginViewModel: LoginViewModel(), signupViewModel: SignupViewModel()) 
+      //CalendarScreen(viewModel: calendarViewModel)
     );
   }
 }
