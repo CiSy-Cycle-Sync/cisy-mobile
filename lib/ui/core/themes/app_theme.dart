@@ -6,7 +6,7 @@ class AppTheme {
   static ThemeData get light => ThemeData(
         useMaterial3: true,
         colorScheme: ColorScheme.fromSeed(
-          seedColor: AppColors.primary,
+          seedColor: Colors.white,
           dynamicSchemeVariant: DynamicSchemeVariant.fidelity,
         ).copyWith(primary: AppColors.primary),
         scaffoldBackgroundColor: Colors.white,
