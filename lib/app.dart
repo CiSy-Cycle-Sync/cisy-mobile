@@ -1,6 +1,7 @@
+import "package:material_ui/material_ui.dart";
+import 'package:cisy_mobile/screens/calendar_screen.dart';
 import 'package:cisy_mobile/screens/login_screen.dart';
 import 'package:cisy_mobile/screens/signup_screen.dart';
-import 'package:flutter/material.dart';
 import 'screens/home_screen.dart';
 
 class CisyApp extends StatelessWidget {
@@ -11,6 +12,7 @@ class CisyApp extends StatelessWidget {
     return MaterialApp(
       title: 'CiSy',
       debugShowCheckedModeBanner: false,
+      scrollBehavior: const NoStretchScroll(),
         theme: ThemeData(
         useMaterial3: true,
         colorScheme: ColorScheme.fromSeed(
@@ -18,7 +20,21 @@ class CisyApp extends StatelessWidget {
             dynamicSchemeVariant: DynamicSchemeVariant.fidelity,
         ).copyWith(primary: const Color(0xFFC71418)),
         ),
-      home: const SignupScreen(),
+      home: const CalendarScreen(),
     );
+  }
+}
+
+
+class NoStretchScroll extends MaterialScrollBehavior{
+  const NoStretchScroll();
+
+  @override 
+  Widget buildOverscrollIndicator(
+    BuildContext context,
+    Widget child,
+    ScrollableDetails details
+  ){
+    return child;
   }
 }
