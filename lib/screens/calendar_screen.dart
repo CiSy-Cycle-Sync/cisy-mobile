@@ -1,6 +1,7 @@
 import "package:material_ui/material_ui.dart";
 
-const _cisyRed = Color(0xFFC2423F);
+const _cisyRed = Color(0xFFC9282D);
+const _cisyLogo = "assets/images/app_logo.png";
 const _weekdays = ["Mo", "Tu", "We", "Th", "Fr", "Sa", "Su"];
 const _months = [ "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
@@ -73,6 +74,10 @@ class _CalendarScreenState extends State<CalendarScreen> {
       appBar: AppBar(
         backgroundColor: Colors.white,
         surfaceTintColor: Colors.transparent,
+        leading: Padding(
+          padding: const EdgeInsets.all(12),
+          child: Image.asset(_cisyLogo),
+          ),
         title: _isEditing ? const Text("Edit period") : null,
         actions: [
           IconButton(
