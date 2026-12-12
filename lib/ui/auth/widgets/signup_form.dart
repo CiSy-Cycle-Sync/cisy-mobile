@@ -1,5 +1,8 @@
 import "package:cisy_mobile/ui/core/continue_btn.dart";
+import "package:go_router/go_router.dart";
 import "package:material_ui/material_ui.dart";
+
+import "../../../routing/routes.dart";
 import "../view_models/signup_view_model.dart";
 import "auth_text_field.dart";
 
@@ -55,13 +58,16 @@ class _SignupFormState extends State<SignupForm>
   Future<void> _submit() async {
     if (!_formKey.currentState!.validate()) return;
 
-    await widget.viewModel.signup(
+    final success = await widget.viewModel.signup(
       name: _nameController.text.trim(),
       birthDate: _birthDate!,
       email: _emailController.text.trim(),
       password: _passwordController.text,
     );
-    // TODO: navigate after signup
+
+    if (success && mounted) {
+      context.go(Routes.calendar);
+    }
   }
 
   @override

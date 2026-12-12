@@ -6,13 +6,20 @@ import "../ui/auth/widgets/auth_screen.dart";
 import "../ui/calendar/calendar_view_model.dart";
 import "../ui/calendar/widgets/calendar_screen.dart";
 import "../ui/core/ui/app_shell.dart";
+import "../ui/onboarding/onboarding_view_model.dart";
+import "../ui/onboarding/widgets/onboarding_screen.dart";
 import "../ui/profile/widgets/profile_screen.dart";
 import "routes.dart";
 
 GoRouter createRouter({required CalendarViewModel calendarViewModel}) {
   return GoRouter(
-    initialLocation: Routes.auth,
+    initialLocation: Routes.onboarding,
     routes: [
+      GoRoute(
+        path: Routes.onboarding,
+        builder: (context, state) =>
+            OnboardingScreen(viewModel: OnboardingViewModel()),
+      ),
       GoRoute(
         path: Routes.auth, // /auth oder /auth?tab=signup
         builder: (context, state) => AuthScreen(
