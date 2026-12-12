@@ -3,6 +3,8 @@ import "package:material_ui/material_ui.dart";
 
 import "routing/router.dart";
 import "ui/calendar/calendar_view_model.dart";
+import "ui/onboarding/widgets/onboarding_screen.dart";
+import "ui/onboarding/onboarding_view_model.dart";
 import "ui/calendar/widgets/calendar_screen.dart";
 import "ui/core/themes/app_theme.dart";
 
