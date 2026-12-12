@@ -4,6 +4,8 @@ import "package:cisy_mobile/ui/auth/widgets/auth_screen.dart";
 import "package:cisy_mobile/ui/core/themes/app_theme.dart";
 import "package:material_ui/material_ui.dart";
 import "ui/calendar/calendar_view_model.dart";
+import "ui/onboarding/widgets/onboarding_screen.dart";
+import "ui/onboarding/onboarding_view_model.dart";
 import "ui/calendar/widgets/calendar_screen.dart";
 
 class CisyApp extends StatelessWidget {
@@ -17,7 +19,8 @@ class CisyApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       scrollBehavior: const NoStretchScroll(),
       theme: AppTheme.light,
-      home: AuthScreen(loginViewModel: LoginViewModel(), signupViewModel: SignupViewModel()) 
+      home: OnboardingScreen(viewModel: OnboardingViewModel()) 
+      //AuthScreen(loginViewModel: LoginViewModel(), signupViewModel: SignupViewModel()) 
       //CalendarScreen(viewModel: calendarViewModel)
     );
   }
