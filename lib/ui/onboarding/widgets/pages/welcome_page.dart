@@ -21,8 +21,8 @@ class WelcomePage extends StatelessWidget {
             children: [
               Row(
                 children: [
-                  Image.asset(_cisyLogo, height: 24),
-                  const SizedBox(width: 6),
+                  Image.asset(_cisyLogo, height: 32),
+                  const SizedBox(width: 2),
                   Text(
                     "CiSy",
                     style: AppTextStyles.logoText,
@@ -48,7 +48,7 @@ class WelcomePage extends StatelessWidget {
                   backgroundColor: AppColors.secondary,
                   foregroundColor: Colors.white,
                   padding:
-                      const EdgeInsets.symmetric(horizontal: 32, vertical: 12),
+                      const EdgeInsets.symmetric(horizontal: 52, vertical: 13),
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(20),
                   ),
