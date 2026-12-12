@@ -1,5 +1,7 @@
+import "package:go_router/go_router.dart";
 import "package:material_ui/material_ui.dart";
 
+import "../../../routing/routes.dart";
 import "../onboarding_view_model.dart";
 import "page_indicator.dart";
 import "pages/welcome_page.dart";
@@ -26,10 +28,20 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   ];
 
   void _nextPage() {
+    // Last page -> onboarding finished, go to login/signup
+    if (widget.viewModel.currentPage >= _pages.length - 1) {
+      _finish();
+      return;
+    }
     _pageController.nextPage(
       duration: const Duration(milliseconds: 300),
       curve: Curves.easeOut,
     );
+  }
+
+  Future<void> _finish() async {
+    await widget.viewModel.complete();
+    if (mounted) context.go(Routes.auth);
   }
 
   @override

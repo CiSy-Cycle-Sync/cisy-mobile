@@ -55,3 +55,7 @@ android/key.properties
 
 # Machine-specific
 android/local.properties
+
+# Claude
+CLAUDE.md
+.claude
