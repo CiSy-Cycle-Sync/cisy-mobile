@@ -1,0 +1,45 @@
+import "package:go_router/go_router.dart";
+
+import "../ui/auth/view_models/login_view_model.dart";
+import "../ui/auth/view_models/signup_view_model.dart";
+import "../ui/auth/widgets/auth_screen.dart";
+import "../ui/calendar/calendar_view_model.dart";
+import "../ui/calendar/widgets/calendar_screen.dart";
+import "../ui/core/ui/app_shell.dart";
+import "../ui/profile/widgets/profile_screen.dart";
+import "routes.dart";
+
+GoRouter createRouter({required CalendarViewModel calendarViewModel}) {
+  return GoRouter(
+    initialLocation: Routes.auth,
+    routes: [
+      GoRoute(
+        path: Routes.auth, // /auth oder /auth?tab=signup
+        builder: (context, state) => AuthScreen(
+          loginViewModel: LoginViewModel(),
+          signupViewModel: SignupViewModel(),
+          initialTab: state.uri.queryParameters["tab"] == "signup" ? 1 : 0,
+        ),
+      ),
+      StatefulShellRoute.indexedStack(
+        builder: (context, state, navigationShell) =>
+            AppShell(navigationShell: navigationShell),
+        branches: [
+          StatefulShellBranch(routes: [
+            GoRoute(
+              path: Routes.calendar,
+              builder: (context, state) =>
+                  CalendarScreen(viewModel: calendarViewModel),
+            ),
+          ]),
+          StatefulShellBranch(routes: [
+            GoRoute(
+              path: Routes.profile,
+              builder: (context, state) => const ProfileScreen(),
+            ),
+          ]),
+        ],
+      ),
+    ],
+  );
+}
