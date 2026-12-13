@@ -51,4 +51,13 @@ class ProfileViewModel extends ChangeNotifier {
       notifyListeners();
     }
   }
+
+  static String? validateName(String? value) =>
+      value == null || value.trim().isEmpty ? "Enter your name" : null;
+
+  static String? validateEmail(String? value) {
+    if (value == null || value.trim().isEmpty) return "Enter your email";
+    if (!value.contains("@")) return "Enter a valid email";
+    return null;
+  }
 }

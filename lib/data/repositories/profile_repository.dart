@@ -7,7 +7,7 @@ class ProfileRepository {
       name: "Leia Organa",
       email: "leiaorgana@senat.alderaan",
       dateOfBirth: DateTime(1956, 10, 21),
-      country: "Poli Massa",
+      country: "Polis Massa",
     );
   }
 

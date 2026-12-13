@@ -52,6 +52,8 @@ class _AppTextFieldState extends State<AppTextField> {
           validator: widget.validator,
           keyboardType: widget.keyboardType,
           readOnly: widget.readOnly,
+          // Locked fields without a tap action should not show the focus border
+          canRequestFocus: !widget.readOnly || widget.onTap != null,
           onTap: widget.onTap,
           obscureText: widget.isPassword && _obscure,
           decoration: InputDecoration(
