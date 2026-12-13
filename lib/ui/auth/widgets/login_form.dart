@@ -1,4 +1,4 @@
-import "package:cisy_mobile/ui/core/continue_btn.dart";
+import "package:cisy_mobile/ui/core/reusable_components/continue_btn.dart";
 import "package:go_router/go_router.dart";
 import "package:material_ui/material_ui.dart";
 

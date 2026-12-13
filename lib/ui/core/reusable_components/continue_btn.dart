@@ -1,6 +1,5 @@
 import "package:material_ui/material_ui.dart";
-
-import "themes/app_colors.dart";
+import "../themes/app_colors.dart";
 
 class ContinueButton extends StatelessWidget {
   const ContinueButton({
