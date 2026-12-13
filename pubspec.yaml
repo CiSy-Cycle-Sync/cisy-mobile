@@ -95,3 +95,10 @@ flutter:
   #
   # For details regarding fonts from package dependencies,
   # see https://flutter.dev/to/font-from-package
+
+flutter_native_splash:
+  color: "#721D19"
+  image: assets/icon/splash_logo.png
+  android_12:
+    color: "#721D19"
+    image: assets/icon/splash_logo_android12.png
