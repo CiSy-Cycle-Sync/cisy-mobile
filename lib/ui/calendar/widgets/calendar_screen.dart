@@ -49,12 +49,12 @@ class CalendarScreen extends StatelessWidget {
                   // TODO: Dashboard
                 },
               ),
-              IconButton(
-                icon: const Icon(Icons.person),
-                onPressed: () {
-                  //TODO: Login Screen
-                },
-              ),
+              // IconButton(
+              //   icon: const Icon(Icons.person),
+              //   onPressed: () {
+              //     //TODO: Login Screen
+              //   },
+              //),
             ],
             bottom: const PreferredSize(
               preferredSize: Size.fromHeight(44),
