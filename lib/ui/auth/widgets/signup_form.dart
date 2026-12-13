@@ -1,10 +1,10 @@
+import "package:cisy_mobile/ui/core/reusable_components/app_text_field.dart";
 import "package:cisy_mobile/ui/core/reusable_components/continue_btn.dart";
 import "package:go_router/go_router.dart";
 import "package:material_ui/material_ui.dart";
 
 import "../../../routing/routes.dart";
 import "../view_models/signup_view_model.dart";
-import "auth_text_field.dart";
 
 class SignupForm extends StatefulWidget {
   const SignupForm({super.key, required this.viewModel});
@@ -86,13 +86,13 @@ class _SignupFormState extends State<SignupForm>
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                AuthTextField(
+                AppTextField(
                   label: "Name",
                   controller: _nameController,
                   validator: SignupViewModel.validateName,
                 ),
                 const SizedBox(height: 16),
-                AuthTextField(
+                AppTextField(
                   label: "Birth Date",
                   controller: _birthDateController,
                   readOnly: true,
@@ -100,7 +100,7 @@ class _SignupFormState extends State<SignupForm>
                   validator: SignupViewModel.validateBirthDate,
                 ),
                 const SizedBox(height: 16),
-                AuthTextField(
+                AppTextField(
                   label: "Your Email",
                   hint: "Enter your email",
                   controller: _emailController,
@@ -108,7 +108,7 @@ class _SignupFormState extends State<SignupForm>
                   validator: SignupViewModel.validateEmail,
                 ),
                 const SizedBox(height: 16),
-                AuthTextField(
+                AppTextField(
                   label: "Password",
                   hint: "Enter your password",
                   controller: _passwordController,

@@ -1,8 +1,8 @@
 import "package:material_ui/material_ui.dart";
-import "../../core/themes/app_colors.dart";
+import "../themes/app_colors.dart";
 
-class AuthTextField extends StatefulWidget {
-  const AuthTextField({
+class AppTextField extends StatefulWidget {
+  const AppTextField({
     super.key,
     required this.label,
     required this.controller,
@@ -24,10 +24,10 @@ class AuthTextField extends StatefulWidget {
   final VoidCallback? onTap;
 
   @override
-  State<AuthTextField> createState() => _AuthTextFieldState();
+  State<AppTextField> createState() => _AppTextFieldState();
 }
 
-class _AuthTextFieldState extends State<AuthTextField> {
+class _AppTextFieldState extends State<AppTextField> {
   bool _obscure = true;
 
   OutlineInputBorder _border(Color color) => OutlineInputBorder(
