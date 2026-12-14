@@ -13,6 +13,7 @@ class PhaseRange {
 class DashboardViewModel extends ChangeNotifier {
   DashboardViewModel({
     required this.lastPeriodStart,
+    this.periodStartDates = const [],
     this.cycleLength = 28,
     this.periodLength = 5,
   });
@@ -21,6 +22,7 @@ class DashboardViewModel extends ChangeNotifier {
   final DateTime lastPeriodStart;
   final int cycleLength;
   final int periodLength;
+  final List<DateTime> periodStartDates;
 
   int? _selectedDay; // null = bugün
 
@@ -70,4 +72,17 @@ class DashboardViewModel extends ChangeNotifier {
     _selectedDay = null;
     notifyListeners();
   }
+
+  int? get averageCycleLength {
+    if (periodStartDates.length < 2) return null;
+
+    final sorted = [...periodStartDates]..sort();
+    var totalDays = 0;
+    for (var i = 1; i < sorted.length; i++) {
+      totalDays += _dateOnly(sorted[i]).difference(_dateOnly(sorted[i - 1])).inDays;
+    }
+    return (totalDays / (sorted.length - 1)).round();
+  }
+
+  static DateTime _dateOnly(DateTime date) => DateTime.utc(date.year, date.month, date.day);
 }

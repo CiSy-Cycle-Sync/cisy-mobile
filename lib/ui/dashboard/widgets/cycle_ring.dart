@@ -1,5 +1,4 @@
 import "dart:math";
-
 import "package:flutter/services.dart";
 import "package:material_ui/material_ui.dart";
 
@@ -59,14 +58,13 @@ class _CycleRingState extends State<CycleRing> {
 
   int _dayAt(Offset position) {
     final d = position - _center;
-    var angle = atan2(d.dy, d.dx) + pi / 2; // 0 = en üst
+    var angle = atan2(d.dy, d.dx) + pi / 2; 
     if (angle < 0) angle += 2 * pi;
     final index = (angle / _perDay).floor().clamp(0, widget.cycleLength - 1);
     return index + 1;
   }
 
   void _onPanStart(DragStartDetails details) {
-    // Sadece kırmızı noktaya dokunulduysa sürüklemeye başla
     final distance = (details.localPosition - _markerPosition).distance;
     _dragging = distance <= widget.strokeWidth * 1.8;
   }

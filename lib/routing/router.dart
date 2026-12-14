@@ -33,7 +33,14 @@ GoRouter createRouter({required CalendarViewModel calendarViewModel}) {
       GoRoute(
         path: Routes.dashboard,
         builder: ((context, state) => DashboardScreen(
-          viewModel: DashboardViewModel(lastPeriodStart: DateTime(2026,10,13)),
+          viewModel: DashboardViewModel(
+            lastPeriodStart: DateTime(2026,10,13),
+            periodStartDates: [ // FIXME: from calendar -> backend
+              DateTime(2026,10,16),
+              DateTime(2026,11,19),
+              DateTime(2026,12,13)
+            ]
+          ),
         )) 
       ),
       StatefulShellRoute.indexedStack(

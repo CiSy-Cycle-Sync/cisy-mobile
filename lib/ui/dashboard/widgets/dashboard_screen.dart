@@ -1,3 +1,4 @@
+import "package:cisy_mobile/ui/dashboard/widgets/cycle_length_card.dart";
 import "package:material_ui/material_ui.dart";
 
 import "../../core/themes/app_colors.dart";
@@ -98,6 +99,10 @@ class DashboardScreen extends StatelessWidget {
                       ),
                     ),
                   ),
+                  const SizedBox(height: 24),
+                  AverageCycleCard(
+                    averageDays: viewModel.averageCycleLength
+                  )
                 ],
               ),
             ),
@@ -125,9 +130,9 @@ class _StatusChip extends StatelessWidget {
       child: Text(
         text,
         style: const TextStyle(
-          color: AppColors.primary,
+          color: AppColors.menstruation,
           fontSize: 15,
-          fontWeight: FontWeight.w600,
+          fontWeight: FontWeight.w700,
         ),
       ),
     );
