@@ -1,10 +1,11 @@
+import "package:cisy_mobile/ui/core/reusable_components/app_email_field.dart";
+import "package:cisy_mobile/ui/core/reusable_components/app_text_field.dart";
 import "package:cisy_mobile/ui/core/reusable_components/continue_btn.dart";
 import "package:go_router/go_router.dart";
 import "package:material_ui/material_ui.dart";
 
 import "../../../routing/routes.dart";
 import "../view_models/login_view_model.dart";
-import "auth_text_field.dart";
 
 const _linkColor = Color(0xFF5B7FD6);
 
@@ -62,15 +63,13 @@ class _LoginFormState extends State<LoginForm>
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                AuthTextField(
+                AppEmailField(
                   label: "Your Email",
                   hint: "Enter your email",
                   controller: _emailController,
-                  keyboardType: TextInputType.emailAddress,
-                  validator: LoginViewModel.validateEmail,
                 ),
                 const SizedBox(height: 20),
-                AuthTextField(
+                AppTextField(
                   label: "Password",
                   hint: "Enter your password",
                   controller: _passwordController,
