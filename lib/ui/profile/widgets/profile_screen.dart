@@ -6,7 +6,6 @@ import '../../core/themes/app_colors.dart';
 import '../profile_view_model.dart';
 
 const _cisyLogo = "assets/images/app_logo.png";
-const _passwordPlaceholder = "••••••••";
 
 class ProfileScreen extends StatefulWidget {
   const ProfileScreen({super.key, required this.viewModel});
@@ -21,9 +20,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
   final _formKey = GlobalKey<FormState>();
   final _nameController = TextEditingController();
   final _emailController = TextEditingController();
-  final _passwordController = TextEditingController(text: _passwordPlaceholder);
   final _dateOfBirthController = TextEditingController();
   final _countryController = TextEditingController();
+  DateTime? _dateOfBirth;
 
   @override
   void initState() {
@@ -37,7 +36,6 @@ class _ProfileScreenState extends State<ProfileScreen> {
     widget.viewModel.removeListener(_syncControllers);
     _nameController.dispose();
     _emailController.dispose();
-    _passwordController.dispose();
     _dateOfBirthController.dispose();
     _countryController.dispose();
     super.dispose();
@@ -50,6 +48,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
 
     _nameController.text = profile.name;
     _emailController.text = profile.email;
+    _dateOfBirth = profile.dateOfBirth;
     _dateOfBirthController.text = _formatDate(profile.dateOfBirth);
     _countryController.text = profile.country;
   }
@@ -60,6 +59,21 @@ class _ProfileScreenState extends State<ProfileScreen> {
     return "$day/$month/${date.year}";
   }
 
+  Future<void> _pickDateOfBirth() async {
+    final picked = await showDatePicker(
+      context: context,
+      initialDate: _dateOfBirth ?? DateTime(2000),
+      firstDate: DateTime(1900),
+      lastDate: DateTime.now(),
+    );
+    if (picked == null || !mounted) return;
+
+    setState(() {
+      _dateOfBirth = picked;
+      _dateOfBirthController.text = _formatDate(picked);
+    });
+  }
+
   Future<void> _save() async {
     final profile = widget.viewModel.profile;
     if (profile == null || !_formKey.currentState!.validate()) return;
@@ -68,7 +82,15 @@ class _ProfileScreenState extends State<ProfileScreen> {
       profile.copyWith(
         name: _nameController.text.trim(),
         email: _emailController.text.trim(),
+        dateOfBirth: _dateOfBirth,
       ),
+    );
+  }
+
+  void _changePassword() {
+    // TODO: start change password flow via Clerk
+    ScaffoldMessenger.of(context).showSnackBar(
+      const SnackBar(content: Text("Change password is not available yet")),
     );
   }
 
@@ -141,15 +163,16 @@ class _ProfileScreenState extends State<ProfileScreen> {
                       ),
                       const SizedBox(height: 20),
                       AppTextField(
-                        label: "Password",
-                        controller: _passwordController,
-                        readOnly: true,
-                      ),
-                      const SizedBox(height: 20),
-                      AppTextField(
                         label: "Date of Birth",
                         controller: _dateOfBirthController,
                         readOnly: true,
+                        onTap: isEditing ? _pickDateOfBirth : null,
+                        suffixIcon: isEditing
+                            ? Icon(
+                                Icons.calendar_today_outlined,
+                                color: Colors.grey.shade400,
+                              )
+                            : null,
                       ),
                       const SizedBox(height: 20),
                       AppTextField(
@@ -157,6 +180,22 @@ class _ProfileScreenState extends State<ProfileScreen> {
                         controller: _countryController,
                         readOnly: true,
                       ),
+                      if (!isEditing) ...[
+                        const SizedBox(height: 32),
+                        OutlinedButton.icon(
+                          onPressed: _changePassword,
+                          icon: const Icon(Icons.lock_outline),
+                          label: const Text("Change password"),
+                          style: OutlinedButton.styleFrom(
+                            foregroundColor: AppColors.primary,
+                            side: const BorderSide(color: AppColors.primary),
+                            minimumSize: const Size.fromHeight(48),
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(14),
+                            ),
+                          ),
+                        ),
+                      ],
                       if (isEditing) ...[
                         const SizedBox(height: 32),
                         ContinueButton(

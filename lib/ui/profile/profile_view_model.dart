@@ -55,9 +55,12 @@ class ProfileViewModel extends ChangeNotifier {
   static String? validateName(String? value) =>
       value == null || value.trim().isEmpty ? "Enter your name" : null;
 
+  // Basic format check only, the real verification happens via Clerk
+  static final _emailPattern = RegExp(r"^[^@\s]+@[^@\s]+\.[^@\s]+$");
+
   static String? validateEmail(String? value) {
     if (value == null || value.trim().isEmpty) return "Enter your email";
-    if (!value.contains("@")) return "Enter a valid email";
+    if (!_emailPattern.hasMatch(value.trim())) return "Enter a valid email";
     return null;
   }
 }

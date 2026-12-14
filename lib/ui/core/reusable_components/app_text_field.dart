@@ -12,6 +12,7 @@ class AppTextField extends StatefulWidget {
     this.isPassword = false,
     this.readOnly = false,
     this.onTap,
+    this.suffixIcon,
   });
 
   final String label;
@@ -22,6 +23,7 @@ class AppTextField extends StatefulWidget {
   final bool isPassword;
   final bool readOnly;
   final VoidCallback? onTap;
+  final Widget? suffixIcon;
 
   @override
   State<AppTextField> createState() => _AppTextFieldState();
@@ -75,7 +77,7 @@ class _AppTextFieldState extends State<AppTextField> {
                     ),
                     onPressed: () => setState(() => _obscure = !_obscure),
                   )
-                : null,
+                : widget.suffixIcon,
           ),
         ),
       ],
