@@ -13,6 +13,7 @@ class AppTextField extends StatefulWidget {
     this.readOnly = false,
     this.onTap,
     this.suffixIcon,
+    this.autofillHints,
   });
 
   final String label;
@@ -24,6 +25,7 @@ class AppTextField extends StatefulWidget {
   final bool readOnly;
   final VoidCallback? onTap;
   final Widget? suffixIcon;
+  final Iterable<String>? autofillHints;
 
   @override
   State<AppTextField> createState() => _AppTextFieldState();
@@ -53,6 +55,7 @@ class _AppTextFieldState extends State<AppTextField> {
           controller: widget.controller,
           validator: widget.validator,
           keyboardType: widget.keyboardType,
+          autofillHints: widget.autofillHints,
           readOnly: widget.readOnly,
           // Locked fields without a tap action should not show the focus border
           canRequestFocus: !widget.readOnly || widget.onTap != null,

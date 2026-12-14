@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/reusable_components/app_date_field.dart';
+import '../../core/reusable_components/app_email_field.dart';
 import '../../core/reusable_components/app_text_field.dart';
 import '../../core/reusable_components/continue_btn.dart';
 import '../../core/themes/app_colors.dart';
@@ -131,12 +132,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
                           validator: ProfileViewModel.validateName,
                         ),
                         const SizedBox(height: 20),
-                        AppTextField(
-                          label: "Email",
+                        AppEmailField(
                           controller: _emailController,
                           readOnly: !isEditing,
-                          keyboardType: TextInputType.emailAddress,
-                          validator: ProfileViewModel.validateEmail,
                         ),
                         const SizedBox(height: 20),
                         AppDateField(
