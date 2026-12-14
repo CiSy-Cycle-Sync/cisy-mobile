@@ -121,7 +121,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                               shape: BoxShape.circle,
                               border: Border.all(color: AppColors.primary),
                             ),
-                            child: Image.asset(_cisyLogo),
+                            child: Image.asset(_cisyLogo, fit: BoxFit.contain),
                           ),
                         ),
                         const SizedBox(height: 32),
