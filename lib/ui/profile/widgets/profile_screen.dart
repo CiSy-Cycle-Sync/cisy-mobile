@@ -132,88 +132,88 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   child: Form(
                     key: _formKey,
                     child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      Center(
-                        child: Container(
-                          width: 120,
-                          height: 120,
-                          padding: const EdgeInsets.all(16),
-                          decoration: BoxDecoration(
-                            shape: BoxShape.circle,
-                            border: Border.all(color: AppColors.primary),
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        Center(
+                          child: Container(
+                            width: 120,
+                            height: 120,
+                            padding: const EdgeInsets.all(16),
+                            decoration: BoxDecoration(
+                              shape: BoxShape.circle,
+                              border: Border.all(color: AppColors.primary),
+                            ),
+                            child: Image.asset(_cisyLogo),
                           ),
-                          child: Image.asset(_cisyLogo),
                         ),
-                      ),
-                      const SizedBox(height: 32),
-                      AppTextField(
-                        label: "Name",
-                        controller: _nameController,
-                        readOnly: !isEditing,
-                        validator: ProfileViewModel.validateName,
-                      ),
-                      const SizedBox(height: 20),
-                      AppTextField(
-                        label: "Email",
-                        controller: _emailController,
-                        readOnly: !isEditing,
-                        keyboardType: TextInputType.emailAddress,
-                        validator: ProfileViewModel.validateEmail,
-                      ),
-                      const SizedBox(height: 20),
-                      AppTextField(
-                        label: "Date of Birth",
-                        controller: _dateOfBirthController,
-                        readOnly: true,
-                        onTap: isEditing ? _pickDateOfBirth : null,
-                        suffixIcon: isEditing
-                            ? Icon(
-                                Icons.calendar_today_outlined,
-                                color: Colors.grey.shade400,
-                              )
-                            : null,
-                      ),
-                      const SizedBox(height: 20),
-                      AppTextField(
-                        label: "Country/Region",
-                        controller: _countryController,
-                        readOnly: true,
-                      ),
-                      if (!isEditing) ...[
                         const SizedBox(height: 32),
-                        OutlinedButton.icon(
-                          onPressed: _changePassword,
-                          icon: const Icon(Icons.lock_outline),
-                          label: const Text("Change password"),
-                          style: OutlinedButton.styleFrom(
-                            foregroundColor: AppColors.primary,
-                            side: const BorderSide(color: AppColors.primary),
-                            minimumSize: const Size.fromHeight(48),
-                            shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(14),
+                        AppTextField(
+                          label: "Name",
+                          controller: _nameController,
+                          readOnly: !isEditing,
+                          validator: ProfileViewModel.validateName,
+                        ),
+                        const SizedBox(height: 20),
+                        AppTextField(
+                          label: "Email",
+                          controller: _emailController,
+                          readOnly: !isEditing,
+                          keyboardType: TextInputType.emailAddress,
+                          validator: ProfileViewModel.validateEmail,
+                        ),
+                        const SizedBox(height: 20),
+                        AppTextField(
+                          label: "Date of Birth",
+                          controller: _dateOfBirthController,
+                          readOnly: true,
+                          onTap: isEditing ? _pickDateOfBirth : null,
+                          suffixIcon: isEditing
+                              ? Icon(
+                                  Icons.calendar_today_outlined,
+                                  color: Colors.grey.shade400,
+                                )
+                              : null,
+                        ),
+                        const SizedBox(height: 20),
+                        AppTextField(
+                          label: "Country/Region",
+                          controller: _countryController,
+                          readOnly: true,
+                        ),
+                        if (!isEditing) ...[
+                          const SizedBox(height: 32),
+                          OutlinedButton.icon(
+                            onPressed: _changePassword,
+                            icon: const Icon(Icons.lock_outline),
+                            label: const Text("Change password"),
+                            style: OutlinedButton.styleFrom(
+                              foregroundColor: AppColors.primary,
+                              side: const BorderSide(color: AppColors.primary),
+                              minimumSize: const Size.fromHeight(48),
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(14),
+                              ),
                             ),
                           ),
-                        ),
-                      ],
-                      if (isEditing) ...[
-                        const SizedBox(height: 32),
-                        ContinueButton(
-                          label: "Save",
-                          isLoading: viewModel.isLoading,
-                          onPressed: _save,
-                        ),
-                        const SizedBox(height: 8),
-                        TextButton(
-                          onPressed: viewModel.isLoading ? null : _cancel,
-                          style: TextButton.styleFrom(
-                            foregroundColor: Colors.grey.shade700,
+                        ],
+                        if (isEditing) ...[
+                          const SizedBox(height: 32),
+                          ContinueButton(
+                            label: "Save",
+                            isLoading: viewModel.isLoading,
+                            onPressed: _save,
                           ),
-                          child: const Text("Cancel"),
-                        ),
+                          const SizedBox(height: 8),
+                          TextButton(
+                            onPressed: viewModel.isLoading ? null : _cancel,
+                            style: TextButton.styleFrom(
+                              foregroundColor: Colors.grey.shade700,
+                            ),
+                            child: const Text("Cancel"),
+                          ),
+                        ],
                       ],
-                    ],
-                  ),
+                    ),
                   ),
                 ),
         );
