@@ -1,3 +1,7 @@
+import "package:cisy_mobile/ui/onboarding/widgets/pages/follicular_page.dart";
+import "package:cisy_mobile/ui/onboarding/widgets/pages/luteal_page.dart";
+import "package:cisy_mobile/ui/onboarding/widgets/pages/menstruation_page.dart";
+import "package:cisy_mobile/ui/onboarding/widgets/pages/ovulation_page.dart";
 import "package:go_router/go_router.dart";
 import "package:material_ui/material_ui.dart";
 
@@ -20,11 +24,10 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
 
   late final List<Widget> _pages = [
     WelcomePage(onMore: _nextPage),
-    //TODO: add other phases as well (future impl)
-    // const MenstruationPage(),
-    // const FollicularPage(),
-    // const OvulationPage(),
-    // LutealPage(onFinish: _finish),
+    const MenstruationPage(),
+    const FollicularPage(),
+    const OvulationPage(),
+    LutealPage(onFinish: _finish),
   ];
 
   void _nextPage() {
