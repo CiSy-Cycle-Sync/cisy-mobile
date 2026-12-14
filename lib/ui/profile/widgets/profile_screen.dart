@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/reusable_components/app_date_field.dart';
 import '../../core/reusable_components/app_text_field.dart';
 import '../../core/reusable_components/continue_btn.dart';
 import '../../core/themes/app_colors.dart';
@@ -20,7 +21,6 @@ class _ProfileScreenState extends State<ProfileScreen> {
   final _formKey = GlobalKey<FormState>();
   final _nameController = TextEditingController();
   final _emailController = TextEditingController();
-  final _dateOfBirthController = TextEditingController();
   final _countryController = TextEditingController();
   DateTime? _dateOfBirth;
 
@@ -36,7 +36,6 @@ class _ProfileScreenState extends State<ProfileScreen> {
     widget.viewModel.removeListener(_syncControllers);
     _nameController.dispose();
     _emailController.dispose();
-    _dateOfBirthController.dispose();
     _countryController.dispose();
     super.dispose();
   }
@@ -49,29 +48,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
     _nameController.text = profile.name;
     _emailController.text = profile.email;
     _dateOfBirth = profile.dateOfBirth;
-    _dateOfBirthController.text = _formatDate(profile.dateOfBirth);
     _countryController.text = profile.country;
-  }
-
-  static String _formatDate(DateTime date) {
-    final day = date.day.toString().padLeft(2, "0");
-    final month = date.month.toString().padLeft(2, "0");
-    return "$day/$month/${date.year}";
-  }
-
-  Future<void> _pickDateOfBirth() async {
-    final picked = await showDatePicker(
-      context: context,
-      initialDate: _dateOfBirth ?? DateTime(2000),
-      firstDate: DateTime(1900),
-      lastDate: DateTime.now(),
-    );
-    if (picked == null || !mounted) return;
-
-    setState(() {
-      _dateOfBirth = picked;
-      _dateOfBirthController.text = _formatDate(picked);
-    });
   }
 
   Future<void> _save() async {
@@ -162,16 +139,11 @@ class _ProfileScreenState extends State<ProfileScreen> {
                           validator: ProfileViewModel.validateEmail,
                         ),
                         const SizedBox(height: 20),
-                        AppTextField(
+                        AppDateField(
                           label: "Date of Birth",
-                          controller: _dateOfBirthController,
-                          readOnly: true,
-                          onTap: isEditing ? _pickDateOfBirth : null,
-                          suffixIcon: isEditing
-                              ? Icon(
-                                  Icons.calendar_today_outlined,
-                                  color: Colors.grey.shade400,
-                                )
+                          value: _dateOfBirth,
+                          onChanged: isEditing
+                              ? (date) => setState(() => _dateOfBirth = date)
                               : null,
                         ),
                         const SizedBox(height: 20),

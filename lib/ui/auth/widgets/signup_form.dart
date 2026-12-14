@@ -1,3 +1,4 @@
+import "package:cisy_mobile/ui/core/reusable_components/app_date_field.dart";
 import "package:cisy_mobile/ui/core/reusable_components/app_text_field.dart";
 import "package:cisy_mobile/ui/core/reusable_components/continue_btn.dart";
 import "package:go_router/go_router.dart";
@@ -19,7 +20,6 @@ class _SignupFormState extends State<SignupForm>
     with AutomaticKeepAliveClientMixin {
   final _formKey = GlobalKey<FormState>();
   final _nameController = TextEditingController();
-  final _birthDateController = TextEditingController();
   final _emailController = TextEditingController();
   final _passwordController = TextEditingController();
 
@@ -31,28 +31,9 @@ class _SignupFormState extends State<SignupForm>
   @override
   void dispose() {
     _nameController.dispose();
-    _birthDateController.dispose();
     _emailController.dispose();
     _passwordController.dispose();
     super.dispose();
-  }
-
-  Future<void> _pickBirthDate() async {
-    final picked = await showDatePicker(
-      context: context,
-      initialDate: _birthDate ?? DateTime(2000),
-      firstDate: DateTime(1900),
-      lastDate: DateTime.now(),
-    );
-    if (picked == null) return;
-
-    setState(() {
-      _birthDate = picked;
-      _birthDateController.text =
-          "${picked.day.toString().padLeft(2, "0")}."
-          "${picked.month.toString().padLeft(2, "0")}."
-          "${picked.year}";
-    });
   }
 
   Future<void> _submit() async {
@@ -92,11 +73,10 @@ class _SignupFormState extends State<SignupForm>
                   validator: SignupViewModel.validateName,
                 ),
                 const SizedBox(height: 16),
-                AppTextField(
+                AppDateField(
                   label: "Birth Date",
-                  controller: _birthDateController,
-                  readOnly: true,
-                  onTap: _pickBirthDate,
+                  value: _birthDate,
+                  onChanged: (date) => setState(() => _birthDate = date),
                   validator: SignupViewModel.validateBirthDate,
                 ),
                 const SizedBox(height: 16),
