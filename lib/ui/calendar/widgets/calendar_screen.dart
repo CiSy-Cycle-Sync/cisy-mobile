@@ -47,7 +47,7 @@ class CalendarScreen extends StatelessWidget {
             actions: [
               IconButton(
                 icon: const Icon(Icons.bar_chart),
-                iconSize: ,
+                iconSize: 28,
                 onPressed: () => context.push(Routes.dashboard),
               ),
             ],
