@@ -33,13 +33,14 @@ class PeriodRepository {
 
   /// [today] is the user's local date, so the server doesn't depend on its
   /// own clock / timezone. [cycles] is how many recent cycles the averages
-  /// are based on.
+  /// are based on; null leaves the param out, so the backend uses all cycles.
   Future<CycleStats> getCycleStats({
     required DateTime today,
-    required int cycles,
+    required int? cycles,
   }) async {
+    final cyclesParam = cycles == null ? "" : "&cycles=$cycles";
     final json = await _api.get(
-          "/cycle-stats?today=${_formatDate(today)}&cycles=$cycles",
+          "/cycle-stats?today=${_formatDate(today)}$cyclesParam",
         )
         as Map<String, dynamic>;
     return CycleStats.fromJson(json);

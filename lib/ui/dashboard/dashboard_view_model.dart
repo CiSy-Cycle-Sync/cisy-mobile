@@ -1,5 +1,6 @@
 import "package:material_ui/material_ui.dart";
 
+import "../../config/cycle_config.dart";
 import "cycle_phase.dart";
 
 class PhaseRange {
@@ -14,8 +15,8 @@ class DashboardViewModel extends ChangeNotifier {
   DashboardViewModel({
     required this.lastPeriodStart,
     this.periodStartDates = const [],
-    this.cycleLength = 28,
-    this.periodLength = 5,
+    this.cycleLength = CycleConfig.defaultCycleLength,
+    this.periodLength = CycleConfig.defaultPeriodLength,
   });
 
   // FIXME: from logged period days -> backend
@@ -26,7 +27,7 @@ class DashboardViewModel extends ChangeNotifier {
 
   int? _selectedDay; // null = today
 
-  /// Bugün döngünün kaçıncı günü (1'den başlar)
+  /// Which day of the cycle today is (starting at 1)
   int get currentDay {
     final now = DateTime.now();
     final today = DateTime.utc(now.year, now.month, now.day);
