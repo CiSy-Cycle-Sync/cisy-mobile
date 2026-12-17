@@ -24,7 +24,7 @@ class DashboardViewModel extends ChangeNotifier {
   final int periodLength;
   final List<DateTime> periodStartDates;
 
-  int? _selectedDay; // null = bugün
+  int? _selectedDay; // null = today
 
   /// Bugün döngünün kaçıncı günü (1'den başlar)
   int get currentDay {
