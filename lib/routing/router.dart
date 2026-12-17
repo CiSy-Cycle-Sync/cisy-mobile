@@ -62,18 +62,6 @@ GoRouter createRouter({
           ),
         )) 
       ),
-      GoRoute(
-        path: Routes.profile,
-        builder: (context, state) => ProfileScreen(viewModel: profileViewModel),
-        routes: [
-          GoRoute(
-            path: "change-password",
-            builder: (context, state) => ChangePasswordScreen(
-              viewModel: ChangePasswordViewModel(authRepository: authRepository),
-            ),
-          ),
-        ],
-      ),
       StatefulShellRoute.indexedStack(
         builder: (context, state, navigationShell) =>
             AppShell(navigationShell: navigationShell),
@@ -90,6 +78,15 @@ GoRouter createRouter({
               path: Routes.profile,
               builder: (context, state) =>
                   ProfileScreen(viewModel: profileViewModel),
+              routes: [
+                GoRoute(
+                  path: "change-password",
+                  builder: (context, state) => ChangePasswordScreen(
+                    viewModel:
+                        ChangePasswordViewModel(authRepository: authRepository),
+                  ),
+                ),
+              ],
             ),
           ]),
         ],

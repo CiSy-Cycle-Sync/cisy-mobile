@@ -35,6 +35,9 @@ class ChangePasswordViewModel extends ChangeNotifier {
         newPassword: newPassword,
       );
       return true;
+    } on AuthException catch (e) {
+      _errorMessage = e.message;
+      return false;
     } catch (e) {
       _errorMessage = "Password could not be changed. Please try again.";
       return false;

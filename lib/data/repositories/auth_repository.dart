@@ -1,29 +1,66 @@
+import "package:clerk_auth/clerk_auth.dart" as clerk;
+import "package:clerk_flutter/clerk_flutter.dart";
 import "package:material_ui/material_ui.dart";
 
+class AuthException implements Exception {
+  const AuthException(this.message);
+
+  final String message;
+}
+
 class AuthRepository extends ChangeNotifier {
-  // TODO: mock, always logged in on app start; replace with Clerk session
-  bool _isLoggedIn = true;
-
-  bool get isLoggedIn => _isLoggedIn;
-
-  // TODO: replace mock with Clerk login
-  Future<void> login() async {
-    _isLoggedIn = true;
-    notifyListeners();
+  AuthRepository({required this._clerk}) {
+    _clerk.addListener(notifyListeners);
   }
 
-  // TODO: replace mock with Clerk logout
-  Future<void> logout() async {
-    _isLoggedIn = false;
-    notifyListeners();
-  }
+  final ClerkAuthState _clerk;
 
-  Future<void> changePassword(
-    {
-      required String currentPassword,
-      required String newPassword
+  bool get isLoggedIn => _clerk.isSignedIn;
+
+  String? get userId => _clerk.user?.id;
+
+  Future<void> login({required String email, required String password}) async {
+    try {
+      await _clerk.attemptSignIn(
+        strategy: clerk.Strategy.password,
+        identifier: email,
+        password: password,
+      );
+    } on clerk.ClerkError catch (e) {
+      debugPrint("CLERK ERROR: $e");
+      throw const AuthException("Email or password is incorrect");
     }
-  ) async {
-    await Future.delayed(const Duration(milliseconds: 500));
+
+    debugPrint("SIGNED IN: ${_clerk.isSignedIn}");
+    debugPrint("SIGN IN STATE: ${_clerk.signIn}");
+
+    if (!_clerk.isSignedIn) {
+      throw const AuthException("Email or password is incorrect");
+    }
+  }
+
+  Future<void> logout() async {
+    await _clerk.signOut();
+  }
+
+  Future<void> changePassword({
+    required String currentPassword,
+    required String newPassword,
+  }) async {
+    try {
+      await _clerk.updateUserPassword(
+        currentPassword,
+        newPassword,
+        signOut: false,
+      );
+    } on clerk.ClerkError{
+      throw const AuthException("Current password is incorrect");
+    }
+  }
+
+  @override
+  void dispose() {
+    _clerk.removeListener(notifyListeners);
+    super.dispose();
   }
 }

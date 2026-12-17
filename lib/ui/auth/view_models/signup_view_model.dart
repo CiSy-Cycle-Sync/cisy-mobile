@@ -27,9 +27,7 @@ class SignupViewModel extends ChangeNotifier {
     notifyListeners();
 
     try {
-      // TODO: Clerk signup
-      await _authRepository.login();
-      return true;
+      throw UnimplementedError();
     } catch (e) {
       _errorMessage = "Sign up failed. Please try again.";
       return false;

@@ -59,3 +59,5 @@ android/local.properties
 # Claude
 CLAUDE.md
 .claude
+env.json
+.vscode
