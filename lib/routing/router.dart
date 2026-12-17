@@ -2,6 +2,7 @@ import "package:cisy_mobile/ui/dashboard/dashboard_view_model.dart";
 import "package:cisy_mobile/ui/dashboard/widgets/dashboard_screen.dart";
 import "package:go_router/go_router.dart";
 
+import "../data/repositories/auth_repository.dart";
 import "../ui/auth/view_models/login_view_model.dart";
 import "../ui/auth/view_models/signup_view_model.dart";
 import "../ui/auth/widgets/auth_screen.dart";
@@ -14,12 +15,24 @@ import "../ui/profile/profile_view_model.dart";
 import "../ui/profile/widgets/profile_screen.dart";
 import "routes.dart";
 
+// Routes that can be opened without being logged in
+const _publicRoutes = {Routes.onboarding, Routes.auth};
+
 GoRouter createRouter({
+  required AuthRepository authRepository,
   required CalendarViewModel calendarViewModel,
   required ProfileViewModel profileViewModel,
 }) {
   return GoRouter(
-    initialLocation: Routes.onboarding,
+    initialLocation: Routes.calendar,
+    refreshListenable: authRepository,
+    redirect: (context, state) {
+      final isPublic = _publicRoutes.contains(state.matchedLocation);
+
+      if (!authRepository.isLoggedIn && !isPublic) return Routes.onboarding;
+      if (authRepository.isLoggedIn && isPublic) return Routes.calendar;
+      return null;
+    },
     routes: [
       GoRoute(
         path: Routes.onboarding,
@@ -29,8 +42,8 @@ GoRouter createRouter({
       GoRoute(
         path: Routes.auth, // /auth oder /auth?tab=signup
         builder: (context, state) => AuthScreen(
-          loginViewModel: LoginViewModel(),
-          signupViewModel: SignupViewModel(),
+          loginViewModel: LoginViewModel(authRepository: authRepository),
+          signupViewModel: SignupViewModel(authRepository: authRepository),
           initialTab: state.uri.queryParameters["tab"] == "signup" ? 1 : 0,
         ),
       ),
