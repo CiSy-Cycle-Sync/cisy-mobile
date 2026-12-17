@@ -2,20 +2,31 @@ import "dart:collection";
 
 import "package:material_ui/material_ui.dart";
 
+import "../../data/repositories/period_repository.dart";
+
 class CalendarViewModel extends ChangeNotifier {
-  CalendarViewModel({required this.accountCreatedAt});
+  CalendarViewModel({
+    required this._repository,
+    required this.accountCreatedAt,
+  });
 
   static const monthsBeforeSignup = 12;
   static const monthsAhead = 18;
+
+  final PeriodRepository _repository;
 
   //FIXME: accountCreatedAt needed from backend
   final DateTime accountCreatedAt;
 
   final Set<DateTime> _periodDays = {};
+  // State as last loaded from / saved to the backend, used to send only changes.
+  Set<DateTime> _savedPeriodDays = {};
   bool _isEditing = false;
+  bool _isLoading = false;
 
   Set<DateTime> get periodDays => UnmodifiableSetView(_periodDays);
   bool get isEditing => _isEditing;
+  bool get isLoading => _isLoading;
 
   DateTime get today {
     final now = DateTime.now();
@@ -37,6 +48,22 @@ class CalendarViewModel extends ChangeNotifier {
 
   int get pastMonthCount => _monthsBetween(firstMonth, currentMonth);
 
+  Future<void> load() async {
+    _isLoading = true;
+    notifyListeners();
+
+    try {
+      final days = await _repository.getPeriodDays();
+      _periodDays
+        ..clear()
+        ..addAll(days);
+      _savedPeriodDays = {...days};
+    } finally {
+      _isLoading = false;
+      notifyListeners();
+    }
+  }
+
   void toggleDay(DateTime date) {
     if (!_periodDays.remove(date)) {
       _periodDays.add(date);
@@ -44,10 +71,29 @@ class CalendarViewModel extends ChangeNotifier {
     notifyListeners();
   }
 
-  void toggleEditing() {
-    _isEditing = !_isEditing;
+  void startEditing() {
+    _isEditing = true;
     notifyListeners();
-    // TODO: saving to backend
+  }
+
+  Future<void> save() async {
+    _isLoading = true;
+    notifyListeners();
+
+    try {
+      final added = _periodDays.difference(_savedPeriodDays);
+      final removed = _savedPeriodDays.difference(_periodDays);
+      // PUT/DELETE are idempotent, so a retry after a partial failure is safe.
+      await Future.wait([
+        ...added.map(_repository.addPeriodDay),
+        ...removed.map(_repository.removePeriodDay),
+      ]);
+      _savedPeriodDays = {..._periodDays};
+      _isEditing = false;
+    } finally {
+      _isLoading = false;
+      notifyListeners();
+    }
   }
 
   static DateTime _monthOf(DateTime date) => DateTime(date.year, date.month);
