@@ -8,16 +8,18 @@ import "ui/calendar/calendar_view_model.dart";
 
 void main() {
   final apiClient = ApiClient();
+  final periodRepository = PeriodRepository(api: apiClient);
 
   // TODO: load period days after login instead of on app start
   final calendarViewModel = CalendarViewModel(
-    repository: PeriodRepository(api: apiClient),
+    repository: periodRepository,
     //FIXME: accountCreatedAt from backend
     accountCreatedAt: DateTime(2026, 12, 1),
   )..load();
 
   runApp(CisyApp(
     calendarViewModel: calendarViewModel,
+    periodRepository: periodRepository,
     authRepository: AuthRepository(),
     profileRepository: ProfileRepository(),
   ));

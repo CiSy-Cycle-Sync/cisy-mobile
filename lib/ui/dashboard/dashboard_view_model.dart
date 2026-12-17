@@ -1,6 +1,8 @@
 import "package:material_ui/material_ui.dart";
 
 import "../../config/cycle_config.dart";
+import "../../data/models/cycle_stats.dart";
+import "../../data/repositories/period_repository.dart";
 import "cycle_phase.dart";
 
 class PhaseRange {
@@ -13,24 +15,47 @@ class PhaseRange {
 
 class DashboardViewModel extends ChangeNotifier {
   DashboardViewModel({
-    required this.lastPeriodStart,
+    required this._repository,
     this.periodStartDates = const [],
     this.cycleLength = CycleConfig.defaultCycleLength,
     this.periodLength = CycleConfig.defaultPeriodLength,
   });
 
-  // FIXME: from logged period days -> backend
-  final DateTime lastPeriodStart;
+  final PeriodRepository _repository;
+
   final int cycleLength;
   final int periodLength;
   final List<DateTime> periodStartDates;
 
+  CycleStats? _stats; // null until the first load finished
+  bool _isLoading = false;
   int? _selectedDay; // null = today
+
+  bool get isLoading => _isLoading;
+
+  Future<void> load() async {
+    _isLoading = true;
+    notifyListeners();
+
+    try {
+      final now = DateTime.now();
+      _stats = await _repository.getCycleStats(
+        today: DateTime(now.year, now.month, now.day),
+        cycles: CycleConfig.cyclesForAverage,
+      );
+    } finally {
+      _isLoading = false;
+      notifyListeners();
+    }
+  }
 
   /// Which day of the cycle today is (starting at 1)
   int get currentDay {
     final now = DateTime.now();
     final today = DateTime.utc(now.year, now.month, now.day);
+    // TODO(step 4): show an empty state instead of falling back to today
+    // when no period is logged yet.
+    final lastPeriodStart = _stats?.lastPeriodStart ?? now;
     final start = DateTime.utc(
       lastPeriodStart.year,
       lastPeriodStart.month,

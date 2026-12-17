@@ -3,6 +3,7 @@ import "package:cisy_mobile/ui/dashboard/widgets/dashboard_screen.dart";
 import "package:go_router/go_router.dart";
 
 import "../data/repositories/auth_repository.dart";
+import "../data/repositories/period_repository.dart";
 import "../ui/auth/view_models/login_view_model.dart";
 import "../ui/auth/view_models/signup_view_model.dart";
 import "../ui/auth/widgets/auth_screen.dart";
@@ -21,6 +22,7 @@ const _publicRoutes = {Routes.onboarding, Routes.auth};
 GoRouter createRouter({
   required AuthRepository authRepository,
   required CalendarViewModel calendarViewModel,
+  required PeriodRepository periodRepository,
   required ProfileViewModel profileViewModel,
 }) {
   return GoRouter(
@@ -50,15 +52,8 @@ GoRouter createRouter({
       GoRoute(
         path: Routes.dashboard,
         builder: ((context, state) => DashboardScreen(
-          viewModel: DashboardViewModel(
-            lastPeriodStart: DateTime(2026,10,13),
-            periodStartDates: [ // FIXME: from calendar -> backend
-              DateTime(2026,10,16),
-              DateTime(2026,11,19),
-              DateTime(2026,12,13)
-            ]
-          ),
-        )) 
+          viewModel: DashboardViewModel(repository: periodRepository)..load(),
+        ))
       ),
       StatefulShellRoute.indexedStack(
         builder: (context, state, navigationShell) =>
