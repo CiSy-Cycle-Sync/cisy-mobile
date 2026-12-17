@@ -1,3 +1,5 @@
+import "dart:math";
+
 import "package:material_ui/material_ui.dart";
 
 import "../../config/cycle_config.dart";
@@ -53,7 +55,8 @@ class DashboardViewModel extends ChangeNotifier {
   /// The screen shows an empty state in that case.
   bool get hasPeriodData => _stats?.lastPeriodStart != null;
 
-  /// Which day of the cycle today is (starting at 1).
+  /// Days since the first day of the last menstruation (starting at 1).
+  /// Keeps counting past [cycleLength] when the period is late.
   /// Only valid when [hasPeriodData] is true.
   int get currentDay {
     final now = DateTime.now();
@@ -64,12 +67,23 @@ class DashboardViewModel extends ChangeNotifier {
       lastPeriodStart.month,
       lastPeriodStart.day,
     );
-    return today.difference(start).inDays % cycleLength + 1;
+    return today.difference(start).inDays + 1;
   }
+
+  /// True when today is past the expected cycle length.
+  bool get isLate => currentDay > cycleLength;
+
+  int get daysLate => max(0, currentDay - cycleLength);
 
   int get selectedDay => _selectedDay ?? currentDay;
 
-  bool get isViewingToday => selectedDay == currentDay;
+  // Compared via _selectedDay instead of the day itself: when the period is
+  // late, dragging to the last ring day must still count as "not today".
+  bool get isViewingToday => _selectedDay == null;
+
+  /// Day the ring marker is drawn at. A late period has no slice on the
+  /// ring, so the marker stays on the last day.
+  int get markerDay => min(selectedDay, cycleLength);
 
   List<PhaseRange> get phases {
     final ovulationDay = cycleLength - 14;
@@ -84,12 +98,28 @@ class DashboardViewModel extends ChangeNotifier {
   CyclePhase phaseOf(int day) =>
       phases.firstWhere((r) => day >= r.startDay && day <= r.endDay).phase;
 
-  CyclePhase get selectedPhase => phaseOf(selectedDay);
+  // Late days belong to the last phase of the cycle.
+  CyclePhase get selectedPhase => phaseOf(markerDay);
 
   String get statusText =>
       isViewingToday && selectedPhase == CyclePhase.menstruation
       ? "Period Active"
       : selectedPhase.shortLabel;
+
+  /// Line below the day number: how late the period is (only for today),
+  /// otherwise the expected cycle length.
+  String get cycleInfoText {
+    if (isViewingToday && isLate) {
+      return daysLate == 1 ? "Period 1 day late" : "Period $daysLate days late";
+    }
+    return "of $cycleLength day cycle";
+  }
+
+  bool get highlightCycleInfo => isViewingToday && isLate;
+
+  /// The period is late enough that the hint should stand out more.
+  bool get isLateWarning =>
+      highlightCycleInfo && daysLate >= CycleConfig.daysLateWarning;
 
   void selectDay(int day) {
     if (day == selectedDay) return;

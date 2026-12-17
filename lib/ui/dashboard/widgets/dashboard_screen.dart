@@ -59,7 +59,7 @@ class DashboardScreen extends StatelessWidget {
                             cycleLength: viewModel.cycleLength,
                             // Without data the ring only shows the phases.
                             selectedDay: viewModel.hasPeriodData
-                                ? viewModel.selectedDay
+                                ? viewModel.markerDay
                                 : null,
                             onDaySelected: viewModel.selectDay,
                             onDragEnd: viewModel.resetToToday,
@@ -127,8 +127,17 @@ class _DayInfo extends StatelessWidget {
         ),
         const SizedBox(height: 4),
         Text(
-          "of ${viewModel.cycleLength} day cycle",
-          style: TextStyle(fontSize: 16, color: Colors.grey.shade600),
+          viewModel.cycleInfoText,
+          style: viewModel.highlightCycleInfo
+              ? TextStyle(
+                  fontSize: 16,
+                  fontWeight: FontWeight.w700,
+                  // Dark red at first, bright red once it's very late.
+                  color: viewModel.isLateWarning
+                      ? AppColors.primary
+                      : AppColors.menstruation,
+                )
+              : TextStyle(fontSize: 16, color: Colors.grey.shade600),
         ),
         const SizedBox(height: 14),
         _StatusChip(text: viewModel.statusText),

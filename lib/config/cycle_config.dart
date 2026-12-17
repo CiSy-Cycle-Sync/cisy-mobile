@@ -8,4 +8,8 @@ abstract final class CycleConfig {
   /// How many of the most recent cycles the backend uses for the averages.
   /// Set to null to use all logged cycles.
   static const int? cyclesForAverage = null; ///6;
+
+  /// From this many days late on, the late hint on the dashboard turns
+  /// bright red instead of dark red.
+  static const daysLateWarning = 10;
 }
