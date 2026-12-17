@@ -6,6 +6,8 @@ import '../../core/reusable_components/app_text_field.dart';
 import '../../core/reusable_components/continue_btn.dart';
 import '../../core/themes/app_colors.dart';
 import '../profile_view_model.dart';
+import 'package:go_router/go_router.dart';
+import '../../../routing/routes.dart';
 
 const _cisyLogo = "assets/images/app_logo.png";
 
@@ -66,9 +68,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
 
   void _changePassword() {
     // TODO: start change password flow via Clerk
-    ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(content: Text("Change password is not available yet")),
-    );
+    context.push(Routes.changePassword);
   }
 
   Future<void> _confirmLogout() async {

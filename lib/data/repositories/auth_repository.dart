@@ -17,4 +17,13 @@ class AuthRepository extends ChangeNotifier {
     _isLoggedIn = false;
     notifyListeners();
   }
+
+  Future<void> changePassword(
+    {
+      required String currentPassword,
+      required String newPassword
+    }
+  ) async {
+    await Future.delayed(const Duration(milliseconds: 500));
+  }
 }

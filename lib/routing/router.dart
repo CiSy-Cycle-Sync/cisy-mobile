@@ -1,5 +1,7 @@
 import "package:cisy_mobile/ui/dashboard/dashboard_view_model.dart";
 import "package:cisy_mobile/ui/dashboard/widgets/dashboard_screen.dart";
+import "package:cisy_mobile/ui/profile/change_password_view_model.dart";
+import "package:cisy_mobile/ui/profile/widgets/change_password_screen.dart";
 import "package:go_router/go_router.dart";
 
 import "../data/repositories/auth_repository.dart";
@@ -59,6 +61,18 @@ GoRouter createRouter({
             ]
           ),
         )) 
+      ),
+      GoRoute(
+        path: Routes.profile,
+        builder: (context, state) => ProfileScreen(viewModel: profileViewModel),
+        routes: [
+          GoRoute(
+            path: "change-password",
+            builder: (context, state) => ChangePasswordScreen(
+              viewModel: ChangePasswordViewModel(authRepository: authRepository),
+            ),
+          ),
+        ],
       ),
       StatefulShellRoute.indexedStack(
         builder: (context, state, navigationShell) =>
