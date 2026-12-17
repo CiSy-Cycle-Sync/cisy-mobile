@@ -18,6 +18,7 @@ class SignupViewModel extends ChangeNotifier {
   Future<bool> signup({
     required String name,
     required DateTime birthDate,
+    required String country,
     required String email,
     required String password,
   }) async {
@@ -43,6 +44,9 @@ class SignupViewModel extends ChangeNotifier {
 
   static String? validateBirthDate(String? value) =>
       value == null || value.isEmpty ? "Select your birth date" : null;
+
+  static String? validateCountry(String? value) =>
+      value == null || value.trim().isEmpty ? "Enter your country" : null;
 
   static String? validatePassword(String? value) =>
       value == null || value.length < minPasswordLength
