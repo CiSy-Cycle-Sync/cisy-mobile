@@ -1,8 +1,8 @@
 import "package:material_ui/material_ui.dart";
-import "../../core/themes/app_colors.dart";
+import "../themes/app_colors.dart";
 
-class AuthTextField extends StatefulWidget {
-  const AuthTextField({
+class AppTextField extends StatefulWidget {
+  const AppTextField({
     super.key,
     required this.label,
     required this.controller,
@@ -12,6 +12,8 @@ class AuthTextField extends StatefulWidget {
     this.isPassword = false,
     this.readOnly = false,
     this.onTap,
+    this.suffixIcon,
+    this.autofillHints,
   });
 
   final String label;
@@ -22,12 +24,14 @@ class AuthTextField extends StatefulWidget {
   final bool isPassword;
   final bool readOnly;
   final VoidCallback? onTap;
+  final Widget? suffixIcon;
+  final Iterable<String>? autofillHints;
 
   @override
-  State<AuthTextField> createState() => _AuthTextFieldState();
+  State<AppTextField> createState() => _AppTextFieldState();
 }
 
-class _AuthTextFieldState extends State<AuthTextField> {
+class _AppTextFieldState extends State<AppTextField> {
   bool _obscure = true;
 
   OutlineInputBorder _border(Color color) => OutlineInputBorder(
@@ -51,7 +55,10 @@ class _AuthTextFieldState extends State<AuthTextField> {
           controller: widget.controller,
           validator: widget.validator,
           keyboardType: widget.keyboardType,
+          autofillHints: widget.autofillHints,
           readOnly: widget.readOnly,
+          // Locked fields without a tap action should not show the focus border
+          canRequestFocus: !widget.readOnly || widget.onTap != null,
           onTap: widget.onTap,
           obscureText: widget.isPassword && _obscure,
           decoration: InputDecoration(
@@ -73,7 +80,7 @@ class _AuthTextFieldState extends State<AuthTextField> {
                     ),
                     onPressed: () => setState(() => _obscure = !_obscure),
                   )
-                : null,
+                : widget.suffixIcon,
           ),
         ),
       ],

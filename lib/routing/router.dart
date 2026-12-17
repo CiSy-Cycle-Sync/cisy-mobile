@@ -10,10 +10,14 @@ import "../ui/calendar/widgets/calendar_screen.dart";
 import "../ui/core/ui/app_shell.dart";
 import "../ui/onboarding/onboarding_view_model.dart";
 import "../ui/onboarding/widgets/onboarding_screen.dart";
+import "../ui/profile/profile_view_model.dart";
 import "../ui/profile/widgets/profile_screen.dart";
 import "routes.dart";
 
-GoRouter createRouter({required CalendarViewModel calendarViewModel}) {
+GoRouter createRouter({
+  required CalendarViewModel calendarViewModel,
+  required ProfileViewModel profileViewModel,
+}) {
   return GoRouter(
     initialLocation: Routes.onboarding,
     routes: [
@@ -57,7 +61,8 @@ GoRouter createRouter({required CalendarViewModel calendarViewModel}) {
           StatefulShellBranch(routes: [
             GoRoute(
               path: Routes.profile,
-              builder: (context, state) => const ProfileScreen(),
+              builder: (context, state) =>
+                  ProfileScreen(viewModel: profileViewModel),
             ),
           ]),
         ],
