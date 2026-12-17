@@ -1,3 +1,5 @@
+import "package:cisy_mobile/ui/dashboard/dashboard_view_model.dart";
+import "package:cisy_mobile/ui/dashboard/widgets/dashboard_screen.dart";
 import "package:go_router/go_router.dart";
 
 import "../ui/auth/view_models/login_view_model.dart";
@@ -31,6 +33,19 @@ GoRouter createRouter({
           signupViewModel: SignupViewModel(),
           initialTab: state.uri.queryParameters["tab"] == "signup" ? 1 : 0,
         ),
+      ),
+      GoRoute(
+        path: Routes.dashboard,
+        builder: ((context, state) => DashboardScreen(
+          viewModel: DashboardViewModel(
+            lastPeriodStart: DateTime(2026,10,13),
+            periodStartDates: [ // FIXME: from calendar -> backend
+              DateTime(2026,10,16),
+              DateTime(2026,11,19),
+              DateTime(2026,12,13)
+            ]
+          ),
+        )) 
       ),
       StatefulShellRoute.indexedStack(
         builder: (context, state, navigationShell) =>
