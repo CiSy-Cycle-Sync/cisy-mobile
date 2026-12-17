@@ -81,14 +81,14 @@ class CalendarScreen extends StatelessWidget {
               FloatingActionButtonLocation.centerFloat,
           floatingActionButton: viewModel.isEditing
               ? FloatingActionButton.extended(
-                  onPressed: viewModel.toggleEditing,
+                  onPressed: viewModel.isLoading ? null : viewModel.save,
                   backgroundColor: AppColors.primary,
                   foregroundColor: Colors.white,
                   icon: const Icon(Icons.check),
                   label: const Text("Save"),
                 )
               : FloatingActionButton(
-                  onPressed: viewModel.toggleEditing,
+                  onPressed: viewModel.isLoading ? null : viewModel.startEditing,
                   backgroundColor: AppColors.primary,
                   foregroundColor: Colors.white,
                   shape: RoundedRectangleBorder(
