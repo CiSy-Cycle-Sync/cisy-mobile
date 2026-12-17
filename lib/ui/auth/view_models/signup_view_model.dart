@@ -1,7 +1,13 @@
 import "package:material_ui/material_ui.dart";
 
+import "../../../data/repositories/auth_repository.dart";
+
 class SignupViewModel extends ChangeNotifier {
+  SignupViewModel({required this._authRepository});
+
   static const minPasswordLength = 6;
+
+  final AuthRepository _authRepository;
 
   bool _isLoading = false;
   String? _errorMessage;
@@ -21,6 +27,7 @@ class SignupViewModel extends ChangeNotifier {
 
     try {
       // TODO: Clerk signup
+      await _authRepository.login();
       return true;
     } catch (e) {
       _errorMessage = "Sign up failed. Please try again.";

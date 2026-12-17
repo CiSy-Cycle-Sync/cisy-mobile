@@ -72,6 +72,30 @@ class _ProfileScreenState extends State<ProfileScreen> {
     );
   }
 
+  Future<void> _confirmLogout() async {
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: const Text("Log out"),
+        content: const Text("Do you really want to log out?"),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(context).pop(false),
+            style: TextButton.styleFrom(foregroundColor: Colors.grey.shade700),
+            child: const Text("Cancel"),
+          ),
+          TextButton(
+            onPressed: () => Navigator.of(context).pop(true),
+            style: TextButton.styleFrom(foregroundColor: AppColors.primary),
+            child: const Text("Log out"),
+          ),
+        ],
+      ),
+    );
+
+    if (confirmed == true) await widget.viewModel.logout();
+  }
+
   void _cancel() {
     // Clear validation errors first, then restore the saved values
     _formKey.currentState?.reset();
@@ -163,6 +187,16 @@ class _ProfileScreenState extends State<ProfileScreen> {
                               shape: RoundedRectangleBorder(
                                 borderRadius: BorderRadius.circular(14),
                               ),
+                            ),
+                          ),
+                          const SizedBox(height: 8),
+                          TextButton.icon(
+                            onPressed: _confirmLogout,
+                            icon: const Icon(Icons.logout),
+                            label: const Text("Log out"),
+                            style: TextButton.styleFrom(
+                              foregroundColor: AppColors.primary,
+                              minimumSize: const Size.fromHeight(48),
                             ),
                           ),
                         ],
