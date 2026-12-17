@@ -19,9 +19,11 @@ class LoginViewModel extends ChangeNotifier {
     notifyListeners();
 
     try {
-      // TODO: Clerk login
-      await _authRepository.login();
+      await _authRepository.login(email: email, password: password);
       return true;
+    } on AuthException catch (e) {
+      _errorMessage = e.message;
+      return false;
     } catch (e) {
       _errorMessage = "Login failed. Please try again.";
       return false;
