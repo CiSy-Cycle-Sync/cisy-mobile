@@ -6,18 +6,18 @@ import "../../core/themes/app_text_styles.dart";
 class PhasePageLayout extends StatelessWidget {
   const PhasePageLayout({
     super.key,
-    required this.number,
     required this.days,
     required this.title,
     required this.description,
+    this.details = const [],
     this.pageOffset = 0,
     this.action,
   });
 
-  final String number;
   final String days;
   final String title;
   final String description;
+  final List<(String, String)> details;
   final double pageOffset; 
   final Widget? action;
 
@@ -57,24 +57,6 @@ class PhasePageLayout extends StatelessWidget {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          _layer(
-                            speed: 60,
-                            fade: 1.2,
-                            child: Text(
-                              number,
-                              style: TextStyle(
-                                fontFamily: AppTextStyles.heading1.fontFamily,
-                                fontSize: 64,
-                                fontWeight: FontWeight.w700,
-                                height: 1,
-                                foreground: Paint()
-                                  ..style = PaintingStyle.stroke
-                                  ..strokeWidth = 1.5
-                                  ..color = Colors.white.withValues(alpha: 0.7),
-                              ),
-                            ),
-                          ),
-                          const SizedBox(height: 8),
                           _layer(
                             speed: 90,
                             fade: 1.5,
@@ -126,6 +108,16 @@ class PhasePageLayout extends StatelessWidget {
                               ),
                             ),
                           ),
+                          const SizedBox(height: 18),
+                          for (var i = 0; i < details.length; i++)
+                            _layer(
+                              speed: 170 + i * 25.0,
+                              fade: 2.3,
+                              child: _DetailRow(
+                                label: details[i].$1,
+                                value: details[i].$2,
+                              ),
+                            ),
                         ],
                       ),
                     ),
@@ -145,6 +137,43 @@ class PhasePageLayout extends StatelessWidget {
             ),
           ],
         ),
+      ),
+    );
+  }
+}
+
+class _DetailRow extends StatelessWidget {
+  const _DetailRow({required this.label, required this.value});
+
+  final String label;
+  final String value;
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 12),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            label.toUpperCase(),
+            style: TextStyle(
+              color: Colors.white.withValues(alpha: 0.7),
+              fontSize: 11,
+              fontWeight: FontWeight.w700,
+              letterSpacing: 1.4,
+            ),
+          ),
+          const SizedBox(height: 3),
+          Text(
+            value,
+            style: const TextStyle(
+              color: Colors.white,
+              fontSize: 14,
+              height: 1.35,
+            ),
+          ),
+        ],
       ),
     );
   }

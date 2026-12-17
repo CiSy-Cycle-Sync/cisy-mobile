@@ -14,12 +14,15 @@ class LutealPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return PhasePageLayout(
       pageOffset: pageOffset,
-      number: "04",
       days: "DAYS 16–28",
       title: "Luteal Phase",
       description:
-          "Progesterone rises as the body prepares for a possible pregnancy. "
-          "Some people notice PMS symptoms before the next period.",
+        "The body prepares for a possible pregnancy before the next period.",
+      details: const [
+        ("Hormones", "Progesterone rises, then both hormones drop"),
+        ("Symptoms", "Bloating, breast tenderness, mood changes"),
+        ("Also common", "Migraines before the period, trouble sleeping, acne"),
+      ],
       action: SizedBox(
         height: 44,
         child: FilledButton(

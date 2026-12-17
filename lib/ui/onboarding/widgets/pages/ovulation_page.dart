@@ -11,12 +11,15 @@ class OvulationPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return PhasePageLayout(
       pageOffset: pageOffset,
-      number: "03",
       days: "DAYS 13–15",
       title: "Ovulation",
       description:
-          "An egg is released from the ovary, usually around the middle of "
-          "the cycle. This is the most fertile time.",
+        "An egg is released from the ovary. This is the most fertile time.",
+      details: const [
+        ("Hormones", "LH surges, estrogen peaks"),
+        ("Symptoms", "Mild pelvic pain, more discharge, higher libido"),
+        ("Also common", "One-sided pelvic pain, headaches"),
+      ],
     );
   }
 }

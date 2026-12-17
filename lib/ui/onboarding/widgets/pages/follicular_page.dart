@@ -11,12 +11,15 @@ class FollicularPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return PhasePageLayout(
       pageOffset: pageOffset,
-      number: "02",
       days: "DAYS 6–12",
       title: "Follicular Phase",
       description:
-          "After your period, follicles in the ovaries start to grow and "
-          "estrogen rises. Many people feel more energy and focus.",
+        "After your period, follicles in the ovaries start to grow.",
+      details: const [
+        ("Hormones", "Estrogen rises, FSH helps follicles grow"),
+        ("Symptoms", "More energy, better mood, clearer skin"),
+        ("Also common", "Feeling more social and talkative"),
+      ],
     );
   }
 }

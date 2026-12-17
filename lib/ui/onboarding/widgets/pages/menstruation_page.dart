@@ -11,12 +11,16 @@ class MenstruationPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return PhasePageLayout(
       pageOffset: pageOffset,
-      number: "01",
       days: "DAYS 1–5",
       title: "Menstruation",
       description:
-          "Your period. The lining of the uterus sheds, usually for 3 to 7 days. "
-          "Rest, warmth and iron-rich food can help you feel better.",
+        "Your period. The lining of the uterus sheds, usually for 3 to 7 days.",
+      details: const [
+        ("Hormones", "Estrogen and progesterone are low"),
+        ("Symptoms", "Cramps, tiredness, lower back pain"),
+        ("Also common", "Migraines, digestive changes, dizziness"),
+
+      ],    
     );
   }
 }
