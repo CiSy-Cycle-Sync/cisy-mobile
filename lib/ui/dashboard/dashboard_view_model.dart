@@ -18,7 +18,6 @@ class PhaseRange {
 class DashboardViewModel extends ChangeNotifier {
   DashboardViewModel({
     required this._repository,
-    this.periodStartDates = const [],
     this.cycleLength = CycleConfig.defaultCycleLength,
     this.periodLength = CycleConfig.defaultPeriodLength,
   });
@@ -27,7 +26,6 @@ class DashboardViewModel extends ChangeNotifier {
 
   final int cycleLength;
   final int periodLength;
-  final List<DateTime> periodStartDates;
 
   CycleStats? _stats; // null until the first load finished
   bool _isLoading = false;
@@ -132,19 +130,7 @@ class DashboardViewModel extends ChangeNotifier {
     notifyListeners();
   }
 
-  int? get averageCycleLength {
-    if (periodStartDates.length < 2) return null;
-
-    final sorted = [...periodStartDates]..sort();
-    var totalDays = 0;
-    for (var i = 1; i < sorted.length; i++) {
-      totalDays += _dateOnly(sorted[i])
-          .difference(_dateOnly(sorted[i - 1]))
-          .inDays;
-    }
-    return (totalDays / (sorted.length - 1)).round();
-  }
-
-  static DateTime _dateOnly(DateTime date) =>
-      DateTime.utc(date.year, date.month, date.day);
+  /// Median cycle length computed by the backend.
+  /// Null until at least one complete cycle is logged.
+  int? get averageCycleLength => _stats?.averageCycleLength;
 }
