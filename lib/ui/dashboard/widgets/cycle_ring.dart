@@ -1,4 +1,5 @@
 import "dart:math";
+
 import "package:flutter/services.dart";
 import "package:material_ui/material_ui.dart";
 
@@ -30,7 +31,7 @@ class CycleRing extends StatefulWidget {
   });
 
   final int cycleLength;
-  final int selectedDay;
+  final int? selectedDay; // null = no marker, dragging disabled
   final List<RingSegment> segments;
   final Color markerColor;
   final Color fillColor;
@@ -51,21 +52,24 @@ class _CycleRingState extends State<CycleRing> {
   double get _radius => widget.size / 2 - widget.strokeWidth;
   double get _perDay => 2 * pi / widget.cycleLength;
 
-  Offset get _markerPosition {
-    final angle = -pi / 2 + (widget.selectedDay - 0.5) * _perDay;
+  Offset _markerPosition(int day) {
+    final angle = -pi / 2 + (day - 0.5) * _perDay;
     return _center + Offset(cos(angle), sin(angle)) * _radius;
   }
 
   int _dayAt(Offset position) {
     final d = position - _center;
-    var angle = atan2(d.dy, d.dx) + pi / 2; 
+    var angle = atan2(d.dy, d.dx) + pi / 2;
     if (angle < 0) angle += 2 * pi;
     final index = (angle / _perDay).floor().clamp(0, widget.cycleLength - 1);
     return index + 1;
   }
 
   void _onPanStart(DragStartDetails details) {
-    final distance = (details.localPosition - _markerPosition).distance;
+    final day = widget.selectedDay;
+    if (day == null) return;
+    // Only start dragging when the touch is close to the marker.
+    final distance = (details.localPosition - _markerPosition(day)).distance;
     _dragging = distance <= widget.strokeWidth * 1.8;
   }
 
@@ -127,7 +131,7 @@ class _CycleRingPainter extends CustomPainter {
   });
 
   final int cycleLength;
-  final int markerDay;
+  final int? markerDay;
   final List<RingSegment> segments;
   final Color markerColor;
   final Color fillColor;
@@ -161,7 +165,8 @@ class _CycleRingPainter extends CustomPainter {
     const gap = 0.05;
     for (final segment in segments) {
       final start = top + (segment.startDay - 1) * perDay + capAngle + gap;
-      final sweep = (segment.endDay - segment.startDay + 1) * perDay -
+      final sweep =
+          (segment.endDay - segment.startDay + 1) * perDay -
           2 * (capAngle + gap);
       if (sweep <= 0) continue;
 
@@ -178,9 +183,17 @@ class _CycleRingPainter extends CustomPainter {
       );
     }
 
+    final markerDay = this.markerDay;
+    if (markerDay == null) return;
+
+    // Marker sits in the middle of its day's slice.
     final angle = top + (markerDay - 0.5) * perDay;
     final position = center + Offset(cos(angle), sin(angle)) * radius;
-    canvas.drawCircle(position, strokeWidth * 0.75, Paint()..color = Colors.white);
+    canvas.drawCircle(
+      position,
+      strokeWidth * 0.75,
+      Paint()..color = Colors.white,
+    );
     canvas.drawCircle(
       position,
       strokeWidth * 0.75,
@@ -189,7 +202,11 @@ class _CycleRingPainter extends CustomPainter {
         ..style = PaintingStyle.stroke
         ..strokeWidth = 3,
     );
-    canvas.drawCircle(position, strokeWidth * 0.3, Paint()..color = markerColor);
+    canvas.drawCircle(
+      position,
+      strokeWidth * 0.3,
+      Paint()..color = markerColor,
+    );
   }
 
   @override

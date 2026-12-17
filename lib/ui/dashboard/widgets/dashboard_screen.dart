@@ -31,7 +31,9 @@ class DashboardScreen extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          viewModel.isViewingToday
+                          !viewModel.hasPeriodData
+                              ? "GET STARTED"
+                              : viewModel.isViewingToday
                               ? "YOU'RE IN YOUR"
                               : "DAY ${viewModel.selectedDay} IS IN YOUR",
                           style: TextStyle(
@@ -43,7 +45,9 @@ class DashboardScreen extends StatelessWidget {
                         ),
                         const SizedBox(height: 4),
                         Text(
-                          viewModel.selectedPhase.title,
+                          viewModel.hasPeriodData
+                              ? viewModel.selectedPhase.title
+                              : "Track your cycle",
                           style: AppTextStyles.heading1.copyWith(
                             fontSize: 34,
                             height: 1.2,
@@ -53,7 +57,10 @@ class DashboardScreen extends StatelessWidget {
                         Center(
                           child: CycleRing(
                             cycleLength: viewModel.cycleLength,
-                            selectedDay: viewModel.selectedDay,
+                            // Without data the ring only shows the phases.
+                            selectedDay: viewModel.hasPeriodData
+                                ? viewModel.selectedDay
+                                : null,
                             onDaySelected: viewModel.selectDay,
                             onDragEnd: viewModel.resetToToday,
                             markerColor: AppColors.primary,
@@ -68,35 +75,17 @@ class DashboardScreen extends StatelessWidget {
                                   color: range.phase.color,
                                 ),
                             ],
-                            child: Column(
-                              mainAxisSize: MainAxisSize.min,
-                              children: [
-                                Text(
-                                  "Day ${viewModel.selectedDay}",
-                                  style: AppTextStyles.heading1.copyWith(
-                                    fontSize: 44,
-                                    height: 1.1,
-                                    color: Colors.black87,
-                                  ),
-                                ),
-                                const SizedBox(height: 4),
-                                Text(
-                                  "of ${viewModel.cycleLength} day cycle",
-                                  style: TextStyle(
-                                    fontSize: 16,
-                                    color: Colors.grey.shade600,
-                                  ),
-                                ),
-                                const SizedBox(height: 14),
-                                _StatusChip(text: viewModel.statusText),
-                              ],
-                            ),
+                            child: viewModel.hasPeriodData
+                                ? _DayInfo(viewModel: viewModel)
+                                : const _NoDataInfo(),
                           ),
                         ),
                         const SizedBox(height: 24),
                         Center(
                           child: Text(
-                            "Drag the dot to explore your cycle",
+                            viewModel.hasPeriodData
+                                ? "Drag the dot to explore your cycle"
+                                : "Add your period days in the calendar",
                             style: TextStyle(
                               fontSize: 14,
                               color: Colors.grey.shade500,
@@ -113,6 +102,68 @@ class DashboardScreen extends StatelessWidget {
           ),
         );
       },
+    );
+  }
+}
+
+/// Content in the middle of the ring when period data exists.
+class _DayInfo extends StatelessWidget {
+  const _DayInfo({required this.viewModel});
+
+  final DashboardViewModel viewModel;
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Text(
+          "Day ${viewModel.selectedDay}",
+          style: AppTextStyles.heading1.copyWith(
+            fontSize: 44,
+            height: 1.1,
+            color: Colors.black87,
+          ),
+        ),
+        const SizedBox(height: 4),
+        Text(
+          "of ${viewModel.cycleLength} day cycle",
+          style: TextStyle(fontSize: 16, color: Colors.grey.shade600),
+        ),
+        const SizedBox(height: 14),
+        _StatusChip(text: viewModel.statusText),
+      ],
+    );
+  }
+}
+
+/// Content in the middle of the ring before any period is logged.
+class _NoDataInfo extends StatelessWidget {
+  const _NoDataInfo();
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 40),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Text(
+            "No data yet",
+            style: AppTextStyles.heading1.copyWith(
+              fontSize: 28,
+              height: 1.1,
+              color: Colors.black87,
+            ),
+          ),
+          const SizedBox(height: 8),
+          Text(
+            "Log your first period to see where you are in your cycle",
+            textAlign: TextAlign.center,
+            style: TextStyle(fontSize: 14, color: Colors.grey.shade600),
+          ),
+        ],
+      ),
     );
   }
 }

@@ -49,13 +49,16 @@ class DashboardViewModel extends ChangeNotifier {
     }
   }
 
-  /// Which day of the cycle today is (starting at 1)
+  /// False until the user has logged at least one period day.
+  /// The screen shows an empty state in that case.
+  bool get hasPeriodData => _stats?.lastPeriodStart != null;
+
+  /// Which day of the cycle today is (starting at 1).
+  /// Only valid when [hasPeriodData] is true.
   int get currentDay {
     final now = DateTime.now();
     final today = DateTime.utc(now.year, now.month, now.day);
-    // TODO(step 4): show an empty state instead of falling back to today
-    // when no period is logged yet.
-    final lastPeriodStart = _stats?.lastPeriodStart ?? now;
+    final lastPeriodStart = _stats!.lastPeriodStart!;
     final start = DateTime.utc(
       lastPeriodStart.year,
       lastPeriodStart.month,
@@ -85,8 +88,8 @@ class DashboardViewModel extends ChangeNotifier {
 
   String get statusText =>
       isViewingToday && selectedPhase == CyclePhase.menstruation
-          ? "Period Active"
-          : selectedPhase.shortLabel;
+      ? "Period Active"
+      : selectedPhase.shortLabel;
 
   void selectDay(int day) {
     if (day == selectedDay) return;
@@ -105,10 +108,13 @@ class DashboardViewModel extends ChangeNotifier {
     final sorted = [...periodStartDates]..sort();
     var totalDays = 0;
     for (var i = 1; i < sorted.length; i++) {
-      totalDays += _dateOnly(sorted[i]).difference(_dateOnly(sorted[i - 1])).inDays;
+      totalDays += _dateOnly(sorted[i])
+          .difference(_dateOnly(sorted[i - 1]))
+          .inDays;
     }
     return (totalDays / (sorted.length - 1)).round();
   }
 
-  static DateTime _dateOnly(DateTime date) => DateTime.utc(date.year, date.month, date.day);
+  static DateTime _dateOnly(DateTime date) =>
+      DateTime.utc(date.year, date.month, date.day);
 }

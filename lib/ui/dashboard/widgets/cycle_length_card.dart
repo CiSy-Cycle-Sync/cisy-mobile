@@ -44,7 +44,7 @@ class AverageCycleCard extends StatelessWidget {
                     style: AppTextStyles.heading1.copyWith(
                       fontSize: 26,
                       height: 1.2,
-                      color: AppColors.menstruation
+                      color: AppColors.menstruation,
                     ),
                   )
                 else
