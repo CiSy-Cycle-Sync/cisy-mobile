@@ -43,6 +43,53 @@ class AuthRepository extends ChangeNotifier {
     await _clerk.signOut();
   }
 
+    Future<bool> signup({required String email, required String password}) async {
+    try {
+      await _clerk.attemptSignUp(
+        strategy: clerk.Strategy.password,
+        emailAddress: email,
+        password: password,
+        passwordConfirmation: password,
+      );
+    } on clerk.ClerkError catch (e) {
+      throw AuthException(e.message);
+    }
+
+    if (_clerk.isSignedIn) return true;
+
+    if (_clerk.signUp != null) {
+      try {
+        await sendSignupCode();
+      } on clerk.ClerkError {
+        return false;
+      }
+      return false;
+    }
+
+    throw const AuthException("Sign up failed. Please try again.");
+  }
+
+  Future<void> sendSignupCode() async {
+    await _clerk.attemptSignUp(strategy: clerk.Strategy.emailCode);
+  }
+
+  Future<void> verifySignupCode(String code) async {
+    try {
+      await _clerk.attemptSignUp(
+        strategy: clerk.Strategy.emailCode,
+        code: code,
+      );
+    } on clerk.ClerkError {
+      throw const AuthException("The code is incorrect");
+    }
+
+    if (!_clerk.isSignedIn) {
+      throw const AuthException("The code is incorrect");
+    }
+  }
+
+
+
   Future<void> changePassword({
     required String currentPassword,
     required String newPassword,
