@@ -1,3 +1,5 @@
+import "package:cisy_mobile/ui/dashboard/dashboard_view_model.dart";
+import "package:cisy_mobile/ui/dashboard/widgets/dashboard_screen.dart";
 import "package:go_router/go_router.dart";
 
 import "../ui/auth/view_models/login_view_model.dart";
@@ -8,10 +10,14 @@ import "../ui/calendar/widgets/calendar_screen.dart";
 import "../ui/core/ui/app_shell.dart";
 import "../ui/onboarding/onboarding_view_model.dart";
 import "../ui/onboarding/widgets/onboarding_screen.dart";
+import "../ui/profile/profile_view_model.dart";
 import "../ui/profile/widgets/profile_screen.dart";
 import "routes.dart";
 
-GoRouter createRouter({required CalendarViewModel calendarViewModel}) {
+GoRouter createRouter({
+  required CalendarViewModel calendarViewModel,
+  required ProfileViewModel profileViewModel,
+}) {
   return GoRouter(
     initialLocation: Routes.onboarding,
     routes: [
@@ -28,6 +34,19 @@ GoRouter createRouter({required CalendarViewModel calendarViewModel}) {
           initialTab: state.uri.queryParameters["tab"] == "signup" ? 1 : 0,
         ),
       ),
+      GoRoute(
+        path: Routes.dashboard,
+        builder: ((context, state) => DashboardScreen(
+          viewModel: DashboardViewModel(
+            lastPeriodStart: DateTime(2026,10,13),
+            periodStartDates: [ // FIXME: from calendar -> backend
+              DateTime(2026,10,16),
+              DateTime(2026,11,19),
+              DateTime(2026,12,13)
+            ]
+          ),
+        )) 
+      ),
       StatefulShellRoute.indexedStack(
         builder: (context, state, navigationShell) =>
             AppShell(navigationShell: navigationShell),
@@ -42,7 +61,8 @@ GoRouter createRouter({required CalendarViewModel calendarViewModel}) {
           StatefulShellBranch(routes: [
             GoRoute(
               path: Routes.profile,
-              builder: (context, state) => const ProfileScreen(),
+              builder: (context, state) =>
+                  ProfileScreen(viewModel: profileViewModel),
             ),
           ]),
         ],

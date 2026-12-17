@@ -1,10 +1,12 @@
+import "package:cisy_mobile/ui/core/reusable_components/app_date_field.dart";
+import "package:cisy_mobile/ui/core/reusable_components/app_email_field.dart";
+import "package:cisy_mobile/ui/core/reusable_components/app_text_field.dart";
 import "package:cisy_mobile/ui/core/reusable_components/continue_btn.dart";
 import "package:go_router/go_router.dart";
 import "package:material_ui/material_ui.dart";
 
 import "../../../routing/routes.dart";
 import "../view_models/signup_view_model.dart";
-import "auth_text_field.dart";
 
 class SignupForm extends StatefulWidget {
   const SignupForm({super.key, required this.viewModel});
@@ -19,7 +21,6 @@ class _SignupFormState extends State<SignupForm>
     with AutomaticKeepAliveClientMixin {
   final _formKey = GlobalKey<FormState>();
   final _nameController = TextEditingController();
-  final _birthDateController = TextEditingController();
   final _emailController = TextEditingController();
   final _passwordController = TextEditingController();
 
@@ -31,28 +32,9 @@ class _SignupFormState extends State<SignupForm>
   @override
   void dispose() {
     _nameController.dispose();
-    _birthDateController.dispose();
     _emailController.dispose();
     _passwordController.dispose();
     super.dispose();
-  }
-
-  Future<void> _pickBirthDate() async {
-    final picked = await showDatePicker(
-      context: context,
-      initialDate: _birthDate ?? DateTime(2000),
-      firstDate: DateTime(1900),
-      lastDate: DateTime.now(),
-    );
-    if (picked == null) return;
-
-    setState(() {
-      _birthDate = picked;
-      _birthDateController.text =
-          "${picked.day.toString().padLeft(2, "0")}."
-          "${picked.month.toString().padLeft(2, "0")}."
-          "${picked.year}";
-    });
   }
 
   Future<void> _submit() async {
@@ -86,29 +68,26 @@ class _SignupFormState extends State<SignupForm>
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                AuthTextField(
+                AppTextField(
                   label: "Name",
                   controller: _nameController,
                   validator: SignupViewModel.validateName,
                 ),
                 const SizedBox(height: 16),
-                AuthTextField(
+                AppDateField(
                   label: "Birth Date",
-                  controller: _birthDateController,
-                  readOnly: true,
-                  onTap: _pickBirthDate,
+                  value: _birthDate,
+                  onChanged: (date) => setState(() => _birthDate = date),
                   validator: SignupViewModel.validateBirthDate,
                 ),
                 const SizedBox(height: 16),
-                AuthTextField(
+                AppEmailField(
                   label: "Your Email",
                   hint: "Enter your email",
                   controller: _emailController,
-                  keyboardType: TextInputType.emailAddress,
-                  validator: SignupViewModel.validateEmail,
                 ),
                 const SizedBox(height: 16),
-                AuthTextField(
+                AppTextField(
                   label: "Password",
                   hint: "Enter your password",
                   controller: _passwordController,

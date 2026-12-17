@@ -24,9 +24,6 @@ class LoginViewModel extends ChangeNotifier {
     }
   }
 
-  static String? validateEmail(String? value) =>
-      value == null || value.isEmpty ? "Enter your email" : null;
-
   static String? validatePassword(String? value) =>
       value == null || value.isEmpty ? "Enter your password" : null;
 }

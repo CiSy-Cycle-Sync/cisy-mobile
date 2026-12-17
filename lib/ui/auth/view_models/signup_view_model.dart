@@ -37,9 +37,6 @@ class SignupViewModel extends ChangeNotifier {
   static String? validateBirthDate(String? value) =>
       value == null || value.isEmpty ? "Select your birth date" : null;
 
-  static String? validateEmail(String? value) =>
-      value == null || value.isEmpty ? "Enter your email" : null;
-
   static String? validatePassword(String? value) =>
       value == null || value.length < minPasswordLength
           ? "At least $minPasswordLength characters"
