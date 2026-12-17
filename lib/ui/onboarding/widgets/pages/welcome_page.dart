@@ -1,6 +1,8 @@
+import "package:flutter/services.dart";
 import "package:material_ui/material_ui.dart";
+
 import "../../../core/themes/app_colors.dart";
-import '../../../core/themes/app_text_styles.dart';
+import "../../../core/themes/app_text_styles.dart";
 
 const _cisyLogo = "assets/images/app_logo.png";
 
@@ -11,8 +13,8 @@ class WelcomePage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return ColoredBox(
-      color: Colors.white,
+    return AnnotatedRegion<SystemUiOverlayStyle>(
+      value: SystemUiOverlayStyle.dark,
       child: SafeArea(
         child: Padding(
           padding: const EdgeInsets.fromLTRB(24, 8, 24, 0),
@@ -32,7 +34,7 @@ class WelcomePage extends StatelessWidget {
               const SizedBox(height: 48),
               Text(
                 "Welcome\nto CiSy!",
-                style: AppTextStyles.heading1
+                style: AppTextStyles.heading1,
               ),
               const SizedBox(height: 16),
               Text(
@@ -47,8 +49,10 @@ class WelcomePage extends StatelessWidget {
                 style: FilledButton.styleFrom(
                   backgroundColor: AppColors.secondary,
                   foregroundColor: Colors.white,
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 52, vertical: 13),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 52,
+                    vertical: 13,
+                  ),
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(20),
                   ),

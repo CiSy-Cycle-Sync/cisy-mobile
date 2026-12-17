@@ -1,15 +1,22 @@
 import "package:material_ui/material_ui.dart";
-import "../../../core/themes/app_colors.dart";
+
 import "../phase_page_layout.dart";
 
 class OvulationPage extends StatelessWidget {
-  const OvulationPage({super.key});
+  const OvulationPage({super.key, this.pageOffset = 0});
+
+  final double pageOffset;
 
   @override
   Widget build(BuildContext context) {
-    return const PhasePageLayout(
-      backgroundColor: AppColors.ovulation,
-      // TODO: explanation about ovulation
+    return PhasePageLayout(
+      pageOffset: pageOffset,
+      number: "03",
+      days: "DAYS 13–15",
+      title: "Ovulation",
+      description:
+          "An egg is released from the ovary, usually around the middle of "
+          "the cycle. This is the most fertile time.",
     );
   }
 }

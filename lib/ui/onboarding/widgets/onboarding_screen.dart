@@ -1,14 +1,16 @@
-import "package:cisy_mobile/ui/onboarding/widgets/pages/follicular_page.dart";
-import "package:cisy_mobile/ui/onboarding/widgets/pages/luteal_page.dart";
-import "package:cisy_mobile/ui/onboarding/widgets/pages/menstruation_page.dart";
-import "package:cisy_mobile/ui/onboarding/widgets/pages/ovulation_page.dart";
 import "package:go_router/go_router.dart";
 import "package:material_ui/material_ui.dart";
 
 import "../../../routing/routes.dart";
+import "../../dashboard/cycle_phase.dart";
 import "../onboarding_view_model.dart";
 import "page_indicator.dart";
+import "pages/follicular_page.dart";
+import "pages/luteal_page.dart";
+import "pages/menstruation_page.dart";
+import "pages/ovulation_page.dart";
 import "pages/welcome_page.dart";
+import "phase_hero.dart";
 
 class OnboardingScreen extends StatefulWidget {
   const OnboardingScreen({super.key, required this.viewModel});
@@ -22,29 +24,52 @@ class OnboardingScreen extends StatefulWidget {
 class _OnboardingScreenState extends State<OnboardingScreen> {
   final _pageController = PageController();
 
-  late final List<Widget> _pages = [
-    WelcomePage(onMore: _nextPage),
-    const MenstruationPage(),
-    const FollicularPage(),
-    const OvulationPage(),
-    LutealPage(onFinish: _finish),
+  late final List<Widget Function(double offset)> _pages = [
+    (_) => WelcomePage(onMore: _nextPage),
+    (offset) => MenstruationPage(pageOffset: offset),
+    (offset) => FollicularPage(pageOffset: offset),
+    (offset) => OvulationPage(pageOffset: offset),
+    (offset) => LutealPage(pageOffset: offset, onFinish: _finish),
+  ];
+
+  final List<Color> _backgrounds = [
+    Colors.white,
+    CyclePhase.menstruation.color,
+    CyclePhase.follicular.color,
+    CyclePhase.ovulation.color,
+    CyclePhase.luteal.color,
   ];
 
   void _nextPage() {
-    // Last page -> onboarding finished, go to login/signup
-    if (widget.viewModel.currentPage >= _pages.length - 1) {
-      _finish();
-      return;
-    }
     _pageController.nextPage(
-      duration: const Duration(milliseconds: 300),
-      curve: Curves.easeOut,
+      duration: const Duration(milliseconds: 700),
+      curve: Curves.easeInOutCubic,
     );
   }
 
   Future<void> _finish() async {
     await widget.viewModel.complete();
     if (mounted) context.go(Routes.auth);
+  }
+
+  double get _currentPage {
+    if (_pageController.hasClients &&
+        _pageController.position.haveDimensions) {
+      return _pageController.page ?? 0;
+    }
+    return _pageController.initialPage.toDouble();
+  }
+
+  Color _backgroundAt(double page) {
+    final last = _backgrounds.length - 1;
+    final from = page.floor().clamp(0, last);
+    final to = (from + 1).clamp(0, last);
+    final t = (page - from).clamp(0.0, 1.0);
+    return Color.lerp(
+      _backgrounds[from],
+      _backgrounds[to],
+      Curves.easeInOut.transform(t),
+    )!;
   }
 
   @override
@@ -56,28 +81,63 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: Stack(
-        children: [
-          PageView(
-            controller: _pageController,
-            onPageChanged: widget.viewModel.setPage,
-            children: _pages,
-          ),
-          Positioned(
-            left: 0,
-            right: 0,
-            bottom: 24,
-            child: SafeArea(
-              child: ListenableBuilder(
-                listenable: widget.viewModel,
-                builder: (context, _) => PageIndicator(
-                  count: _pages.length,
-                  current: widget.viewModel.currentPage,
+      body: AnimatedBuilder(
+        animation: _pageController,
+        builder: (context, child) => ColoredBox(
+          color: _backgroundAt(_currentPage),
+          child: child,
+        ),
+        child: Stack(
+          children: [
+            Positioned.fill(
+              child: IgnorePointer(
+                child: PhaseHero(pageController: _pageController),
+              ),
+            ),
+            PageView.builder(
+              controller: _pageController,
+              scrollDirection: Axis.vertical,
+              itemCount: _pages.length,
+              onPageChanged: widget.viewModel.setPage,
+              itemBuilder: (context, index) => AnimatedBuilder(
+                animation: _pageController,
+                builder: (context, _) {
+                  final offset = index - _currentPage;
+                  final page = _pages[index](offset);
+
+                  if (index != 0) return page;
+                  final distance = offset.abs().clamp(0.0, 1.0);
+                  return Opacity(
+                    opacity: 1 - distance,
+                    child: Transform.scale(scale: 1 + distance * 0.2, child: page),
+                  );
+                },
+              ),
+            ),
+            Positioned(
+              right: 16,
+              top: 0,
+              bottom: 0,
+              child: Center(
+                child: ListenableBuilder(
+                  listenable: widget.viewModel,
+                  builder: (context, _) {
+                    final onWelcome = widget.viewModel.currentPage == 0;
+                    return PageIndicator(
+                      axis: Axis.vertical,
+                      count: _pages.length,
+                      current: widget.viewModel.currentPage,
+                      activeColor: onWelcome ? Colors.black87 : Colors.white,
+                      inactiveColor: onWelcome
+                          ? const Color(0xFFBDBDBD)
+                          : Colors.white.withValues(alpha: 0.4),
+                    );
+                  },
                 ),
               ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }
