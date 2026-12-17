@@ -53,6 +53,10 @@ class _CisyAppState extends State<CisyApp> {
       scrollBehavior: const NoStretchScroll(),
       theme: AppTheme.light,
       routerConfig: _router,
+      builder: (context, child) {
+        // ignore: deprecated_member_use
+        return MaterialUiCompatibilityBridge(child: child!);
+      },
     );
   }
 }

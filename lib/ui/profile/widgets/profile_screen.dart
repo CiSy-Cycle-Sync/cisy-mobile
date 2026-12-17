@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/reusable_components/app_country_field.dart';
 import '../../core/reusable_components/app_date_field.dart';
-import '../../core/reusable_components/app_email_field.dart';
 import '../../core/reusable_components/app_text_field.dart';
 import '../../core/reusable_components/continue_btn.dart';
 import '../../core/themes/app_colors.dart';
@@ -22,8 +22,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
   final _formKey = GlobalKey<FormState>();
   final _nameController = TextEditingController();
   final _emailController = TextEditingController();
-  final _countryController = TextEditingController();
   DateTime? _dateOfBirth;
+  String? _countryCode;
 
   @override
   void initState() {
@@ -37,7 +37,6 @@ class _ProfileScreenState extends State<ProfileScreen> {
     widget.viewModel.removeListener(_syncControllers);
     _nameController.dispose();
     _emailController.dispose();
-    _countryController.dispose();
     super.dispose();
   }
 
@@ -49,7 +48,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
     _nameController.text = profile.name;
     _emailController.text = profile.email;
     _dateOfBirth = profile.dateOfBirth;
-    _countryController.text = profile.country;
+    _countryCode = profile.country;
   }
 
   Future<void> _save() async {
@@ -59,8 +58,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
     await widget.viewModel.save(
       profile.copyWith(
         name: _nameController.text.trim(),
-        email: _emailController.text.trim(),
         dateOfBirth: _dateOfBirth,
+        country: _countryCode,
       ),
     );
   }
@@ -156,9 +155,20 @@ class _ProfileScreenState extends State<ProfileScreen> {
                           validator: ProfileViewModel.validateName,
                         ),
                         const SizedBox(height: 20),
-                        AppEmailField(
+                        AppTextField(
+                          label: "Email",
                           controller: _emailController,
-                          readOnly: !isEditing,
+                          readOnly: true,
+                          fillColor: isEditing ? Colors.grey.shade100 : null,
+                          helperText:
+                              isEditing ? "Email can't be changed" : null,
+                          suffixIcon: isEditing
+                              ? Icon(
+                                  Icons.lock_outline,
+                                  size: 20,
+                                  color: Colors.grey.shade400,
+                                )
+                              : null,
                         ),
                         const SizedBox(height: 20),
                         AppDateField(
@@ -169,10 +179,15 @@ class _ProfileScreenState extends State<ProfileScreen> {
                               : null,
                         ),
                         const SizedBox(height: 20),
-                        AppTextField(
+                        AppCountryField(
                           label: "Country/Region",
-                          controller: _countryController,
-                          readOnly: true,
+                          value: _countryCode,
+                          enabled: isEditing,
+                          onChanged: (code) =>
+                              setState(() => _countryCode = code),
+                          validator: (value) => value == null || value.isEmpty
+                              ? "Select your country"
+                              : null,
                         ),
                         if (!isEditing) ...[
                           const SizedBox(height: 32),
