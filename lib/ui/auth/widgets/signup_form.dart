@@ -1,3 +1,4 @@
+import "package:cisy_mobile/ui/core/reusable_components/app_country_field.dart";
 import "package:cisy_mobile/ui/core/reusable_components/app_date_field.dart";
 import "package:cisy_mobile/ui/core/reusable_components/app_email_field.dart";
 import "package:cisy_mobile/ui/core/reusable_components/app_text_field.dart";
@@ -21,11 +22,11 @@ class _SignupFormState extends State<SignupForm>
     with AutomaticKeepAliveClientMixin {
   final _formKey = GlobalKey<FormState>();
   final _nameController = TextEditingController();
-  final _countryController = TextEditingController();
   final _emailController = TextEditingController();
   final _passwordController = TextEditingController();
 
   DateTime? _birthDate;
+  String? _countryCode; 
 
   @override
   bool get wantKeepAlive => true;
@@ -33,7 +34,6 @@ class _SignupFormState extends State<SignupForm>
   @override
   void dispose() {
     _nameController.dispose();
-    _countryController.dispose();
     _emailController.dispose();
     _passwordController.dispose();
     super.dispose();
@@ -45,7 +45,7 @@ class _SignupFormState extends State<SignupForm>
     final success = await widget.viewModel.signup(
       name: _nameController.text.trim(),
       birthDate: _birthDate!,
-      country: _countryController.text.trim(),
+      country: _countryCode!,
       email: _emailController.text.trim(),
       password: _passwordController.text,
     );
@@ -84,9 +84,10 @@ class _SignupFormState extends State<SignupForm>
                   validator: SignupViewModel.validateBirthDate,
                 ),
                 const SizedBox(height: 16),
-                AppTextField(
+                AppCountryField(
                   label: "Country/Region",
-                  controller: _countryController,
+                  value: _countryCode,
+                  onChanged: (code) => setState(() => _countryCode = code),
                   validator: SignupViewModel.validateCountry,
                 ),
                 const SizedBox(height: 16),

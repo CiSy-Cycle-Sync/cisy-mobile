@@ -4,4 +4,5 @@ abstract final class Routes {
   static const calendar = '/calendar';
   static const profile = '/profile';
   static const dashboard = '/dashboard';
+  static const changePassword = "/profile/change-password";
 }
