@@ -1,6 +1,7 @@
 import "package:go_router/go_router.dart";
 import "package:material_ui/material_ui.dart";
 
+import "data/repositories/auth_repository.dart";
 import "data/repositories/profile_repository.dart";
 import "routing/router.dart";
 import "ui/calendar/calendar_view_model.dart";
@@ -11,10 +12,12 @@ class CisyApp extends StatefulWidget {
   const CisyApp({
     super.key,
     required this.calendarViewModel,
+    required this.authRepository,
     required this.profileRepository,
   });
 
   final CalendarViewModel calendarViewModel;
+  final AuthRepository authRepository;
   final ProfileRepository profileRepository;
 
   @override
@@ -24,9 +27,13 @@ class CisyApp extends StatefulWidget {
 class _CisyAppState extends State<CisyApp> {
   // TODO: load profile after login instead of on app start
   late final ProfileViewModel _profileViewModel =
-      ProfileViewModel(repository: widget.profileRepository)..load();
+      ProfileViewModel(
+        repository: widget.profileRepository,
+        authRepository: widget.authRepository,
+      )..load();
 
   late final GoRouter _router = createRouter(
+    authRepository: widget.authRepository,
     calendarViewModel: widget.calendarViewModel,
     profileViewModel: _profileViewModel,
   );

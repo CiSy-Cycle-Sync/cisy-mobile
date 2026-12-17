@@ -1,12 +1,17 @@
 import "package:material_ui/material_ui.dart";
 
 import "../../data/models/user_profile.dart";
+import "../../data/repositories/auth_repository.dart";
 import "../../data/repositories/profile_repository.dart";
 
 class ProfileViewModel extends ChangeNotifier {
-  ProfileViewModel({required this._repository});
+  ProfileViewModel({
+    required this._repository,
+    required this._authRepository,
+  });
 
   final ProfileRepository _repository;
+  final AuthRepository _authRepository;
 
   UserProfile? _profile;
   bool _isLoading = false;
@@ -50,6 +55,12 @@ class ProfileViewModel extends ChangeNotifier {
       _isLoading = false;
       notifyListeners();
     }
+  }
+
+  // The router redirects to onboarding once the user is logged out
+  Future<void> logout() async {
+    _isEditing = false;
+    await _authRepository.logout();
   }
 
   static String? validateName(String? value) =>

@@ -1,6 +1,12 @@
 import "package:material_ui/material_ui.dart";
 
+import "../../../data/repositories/auth_repository.dart";
+
 class LoginViewModel extends ChangeNotifier {
+  LoginViewModel({required this._authRepository});
+
+  final AuthRepository _authRepository;
+
   bool _isLoading = false;
   String? _errorMessage;
 
@@ -14,6 +20,7 @@ class LoginViewModel extends ChangeNotifier {
 
     try {
       // TODO: Clerk login
+      await _authRepository.login();
       return true;
     } catch (e) {
       _errorMessage = "Login failed. Please try again.";

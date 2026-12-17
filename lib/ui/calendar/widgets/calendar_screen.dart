@@ -1,3 +1,5 @@
+import "package:cisy_mobile/routing/routes.dart";
+import "package:go_router/go_router.dart";
 import "package:material_ui/material_ui.dart";
 import "../../core/themes/app_colors.dart";
 import "../calendar_view_model.dart";
@@ -45,16 +47,9 @@ class CalendarScreen extends StatelessWidget {
             actions: [
               IconButton(
                 icon: const Icon(Icons.bar_chart),
-                onPressed: () {
-                  // TODO: Dashboard
-                },
+                iconSize: 28,
+                onPressed: () => context.push(Routes.dashboard),
               ),
-              // IconButton(
-              //   icon: const Icon(Icons.person),
-              //   onPressed: () {
-              //     //TODO: Login Screen
-              //   },
-              //),
             ],
             bottom: const PreferredSize(
               preferredSize: Size.fromHeight(44),

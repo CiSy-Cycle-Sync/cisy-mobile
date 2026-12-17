@@ -21,6 +21,7 @@ class _SignupFormState extends State<SignupForm>
     with AutomaticKeepAliveClientMixin {
   final _formKey = GlobalKey<FormState>();
   final _nameController = TextEditingController();
+  final _countryController = TextEditingController();
   final _emailController = TextEditingController();
   final _passwordController = TextEditingController();
 
@@ -32,6 +33,7 @@ class _SignupFormState extends State<SignupForm>
   @override
   void dispose() {
     _nameController.dispose();
+    _countryController.dispose();
     _emailController.dispose();
     _passwordController.dispose();
     super.dispose();
@@ -43,6 +45,7 @@ class _SignupFormState extends State<SignupForm>
     final success = await widget.viewModel.signup(
       name: _nameController.text.trim(),
       birthDate: _birthDate!,
+      country: _countryController.text.trim(),
       email: _emailController.text.trim(),
       password: _passwordController.text,
     );
@@ -79,6 +82,12 @@ class _SignupFormState extends State<SignupForm>
                   value: _birthDate,
                   onChanged: (date) => setState(() => _birthDate = date),
                   validator: SignupViewModel.validateBirthDate,
+                ),
+                const SizedBox(height: 16),
+                AppTextField(
+                  label: "Country/Region",
+                  controller: _countryController,
+                  validator: SignupViewModel.validateCountry,
                 ),
                 const SizedBox(height: 16),
                 AppEmailField(
