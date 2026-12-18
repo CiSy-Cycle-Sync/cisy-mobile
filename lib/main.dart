@@ -29,12 +29,17 @@ Future<void> main() async {
     profileRepository: profileRepository,
   );
 
-  void loadCalendarIfLoggedIn() {
-    if (authRepository.isLoggedIn) calendarViewModel.load();
+  // Clerk also notifies on token refreshes, so only load on an actual login.
+  // Loading on every notification would overwrite unsaved calendar edits.
+  var wasLoggedIn = false;
+  void loadCalendarOnLogin() {
+    final isLoggedIn = authRepository.isLoggedIn;
+    if (isLoggedIn && !wasLoggedIn) calendarViewModel.load();
+    wasLoggedIn = isLoggedIn;
   }
 
-  authRepository.addListener(loadCalendarIfLoggedIn);
-  loadCalendarIfLoggedIn();
+  authRepository.addListener(loadCalendarOnLogin);
+  loadCalendarOnLogin();
 
   runApp(CisyApp(
     calendarViewModel: calendarViewModel,
