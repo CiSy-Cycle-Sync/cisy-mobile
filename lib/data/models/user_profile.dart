@@ -16,13 +16,12 @@ class UserProfile {
 
   UserProfile copyWith({
     String? name,
-    String? email,
     DateTime? dateOfBirth,
     String? country,
   }) {
     return UserProfile(
       name: name ?? this.name,
-      email: email ?? this.email,
+      email: email,
       dateOfBirth: dateOfBirth ?? this.dateOfBirth,
       country: country ?? this.country,
     );

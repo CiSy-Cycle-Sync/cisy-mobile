@@ -39,6 +39,8 @@ dependencies:
   go_router: ^18.2.0
   google_fonts: ^9.0.0
   http: ^1.7.0
+  country_picker: ^2.0.28
+  clerk_flutter: 0.0.18-beta
 
 dev_dependencies:
   flutter_test:

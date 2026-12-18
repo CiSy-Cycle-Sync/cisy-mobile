@@ -7,6 +7,7 @@ class AppTextField extends StatefulWidget {
     required this.label,
     required this.controller,
     this.hint,
+    this.helperText,
     this.validator,
     this.keyboardType,
     this.isPassword = false,
@@ -14,11 +15,13 @@ class AppTextField extends StatefulWidget {
     this.onTap,
     this.suffixIcon,
     this.autofillHints,
+    this.fillColor,
   });
 
   final String label;
   final TextEditingController controller;
   final String? hint;
+  final String? helperText;
   final FormFieldValidator<String>? validator;
   final TextInputType? keyboardType;
   final bool isPassword;
@@ -26,6 +29,7 @@ class AppTextField extends StatefulWidget {
   final VoidCallback? onTap;
   final Widget? suffixIcon;
   final Iterable<String>? autofillHints;
+  final Color? fillColor;
 
   @override
   State<AppTextField> createState() => _AppTextFieldState();
@@ -57,13 +61,16 @@ class _AppTextFieldState extends State<AppTextField> {
           keyboardType: widget.keyboardType,
           autofillHints: widget.autofillHints,
           readOnly: widget.readOnly,
-          // Locked fields without a tap action should not show the focus border
           canRequestFocus: !widget.readOnly || widget.onTap != null,
           onTap: widget.onTap,
           obscureText: widget.isPassword && _obscure,
           decoration: InputDecoration(
             hintText: widget.hint,
             hintStyle: TextStyle(color: Colors.grey.shade400, fontSize: 14),
+            helperText: widget.helperText,
+            helperStyle: TextStyle(color: Colors.grey.shade500, fontSize: 12),
+            filled: widget.fillColor != null,
+            fillColor: widget.fillColor,
             contentPadding:
                 const EdgeInsets.symmetric(horizontal: 14, vertical: 14),
             enabledBorder: _border(Colors.grey.shade300),

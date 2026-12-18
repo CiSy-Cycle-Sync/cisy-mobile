@@ -5,17 +5,21 @@ import "../../../data/repositories/auth_repository.dart";
 class SignupViewModel extends ChangeNotifier {
   SignupViewModel({required this._authRepository});
 
-  static const minPasswordLength = 6;
+  static const minPasswordLength = 8;
 
   final AuthRepository _authRepository;
 
   bool _isLoading = false;
+  bool _awaitingCode = false;
   String? _errorMessage;
+  String? _infoMessage;
 
   bool get isLoading => _isLoading;
+  bool get awaitingCode => _awaitingCode;
   String? get errorMessage => _errorMessage;
+  String? get infoMessage => _infoMessage;
 
-  Future<bool> signup({
+  Future<void> signup({
     required String name,
     required DateTime birthDate,
     required String country,
@@ -24,19 +28,62 @@ class SignupViewModel extends ChangeNotifier {
   }) async {
     _isLoading = true;
     _errorMessage = null;
+    _infoMessage = null;
     notifyListeners();
 
     try {
-      // TODO: Clerk signup
-      await _authRepository.login();
-      return true;
+      final done = await _authRepository.signup(
+        email: email,
+        password: password,
+      );
+      _awaitingCode = !done;
+    } on AuthException catch (e) {
+      _errorMessage = e.message;
     } catch (e) {
       _errorMessage = "Sign up failed. Please try again.";
-      return false;
     } finally {
       _isLoading = false;
       notifyListeners();
     }
+  }
+
+  Future<void> verifyCode(String code) async {
+    _isLoading = true;
+    _errorMessage = null;
+    _infoMessage = null;
+    notifyListeners();
+
+    try {
+      await _authRepository.verifySignupCode(code);
+    } on AuthException catch (e) {
+      _errorMessage = e.message;
+    } catch (e) {
+      _errorMessage = "Verification failed. Please try again.";
+    } finally {
+      _isLoading = false;
+      notifyListeners();
+    }
+  }
+
+  Future<void> resendCode() async {
+    _errorMessage = null;
+    _infoMessage = null;
+    notifyListeners();
+
+    try {
+      await _authRepository.sendSignupCode();
+      _infoMessage = "A new code has been sent";
+    } catch (e) {
+      _errorMessage = "Code could not be sent. Please try again.";
+    }
+    notifyListeners();
+  }
+
+  void editDetails() {
+    _awaitingCode = false;
+    _errorMessage = null;
+    _infoMessage = null;
+    notifyListeners();
   }
 
   static String? validateName(String? value) =>
@@ -46,10 +93,13 @@ class SignupViewModel extends ChangeNotifier {
       value == null || value.isEmpty ? "Select your birth date" : null;
 
   static String? validateCountry(String? value) =>
-      value == null || value.trim().isEmpty ? "Enter your country" : null;
+      value == null || value.isEmpty ? "Select your country" : null;
 
   static String? validatePassword(String? value) =>
       value == null || value.length < minPasswordLength
           ? "At least $minPasswordLength characters"
           : null;
+
+  static String? validateCode(String? value) =>
+      value == null || value.trim().length != 6 ? "Enter the 6-digit code" : null;
 }

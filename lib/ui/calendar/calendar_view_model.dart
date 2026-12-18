@@ -27,6 +27,9 @@ class CalendarViewModel extends ChangeNotifier {
   Set<DateTime> get periodDays => UnmodifiableSetView(_periodDays);
   bool get isEditing => _isEditing;
   bool get isLoading => _isLoading;
+  bool get hasChanges =>
+      _periodDays.length != _savedPeriodDays.length ||
+      !_periodDays.containsAll(_savedPeriodDays);
 
   DateTime get today {
     final now = DateTime.now();
@@ -73,6 +76,16 @@ class CalendarViewModel extends ChangeNotifier {
 
   void startEditing() {
     _isEditing = true;
+    notifyListeners();
+  }
+
+  // Only reachable without changes (the button shows "Save" otherwise),
+  // but resets to the saved state to be safe.
+  void cancelEditing() {
+    _periodDays
+      ..clear()
+      ..addAll(_savedPeriodDays);
+    _isEditing = false;
     notifyListeners();
   }
 
