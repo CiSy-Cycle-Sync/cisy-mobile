@@ -19,6 +19,7 @@ class ProfileRepository {
       email: _authRepository.email ?? "",
       dateOfBirth: DateTime.parse(json["birthdate"] as String),
       country: json["country"] as String,
+      createdAt: DateTime.parse(json["created_at"] as String).toLocal(),
     );
   }
 

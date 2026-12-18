@@ -19,11 +19,14 @@ Future<void> main() async {
   final authRepository = AuthRepository(clerk: clerk);
   final apiClient = ApiClient(tokenProvider: authRepository.getToken);
   final periodRepository = PeriodRepository(api: apiClient);
+  final profileRepository = ProfileRepository(
+    api: apiClient,
+    authRepository: authRepository,
+  );
 
   final calendarViewModel = CalendarViewModel(
     repository: periodRepository,
-    //FIXME: accountCreatedAt from backend
-    accountCreatedAt: DateTime(2026, 12, 1),
+    profileRepository: profileRepository,
   );
 
   void loadCalendarIfLoggedIn() {
@@ -37,9 +40,6 @@ Future<void> main() async {
     calendarViewModel: calendarViewModel,
     periodRepository: periodRepository,
     authRepository: authRepository,
-    profileRepository: ProfileRepository(
-      api: apiClient,
-      authRepository: authRepository,
-    ),
+    profileRepository: profileRepository,
   ));
 }
