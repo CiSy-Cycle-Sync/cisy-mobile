@@ -16,16 +16,9 @@ class PhaseRange {
 }
 
 class DashboardViewModel extends ChangeNotifier {
-  DashboardViewModel({
-    required this._repository,
-    this.cycleLength = CycleConfig.defaultCycleLength,
-    this.periodLength = CycleConfig.defaultPeriodLength,
-  });
+  DashboardViewModel({required this._repository});
 
   final PeriodRepository _repository;
-
-  final int cycleLength;
-  final int periodLength;
 
   CycleStats? _stats; // null until the first load finished
   bool _isLoading = false;
@@ -48,6 +41,30 @@ class DashboardViewModel extends ChangeNotifier {
       notifyListeners();
     }
   }
+
+  /// Cycle length the ring is drawn with: the backend average, or the
+  /// default until one complete cycle is logged. Never below
+  /// [CycleConfig.minCycleLength], so all phases fit on the ring.
+  int get cycleLength => max(
+    _stats?.averageCycleLength ?? CycleConfig.defaultCycleLength,
+    CycleConfig.minCycleLength,
+  );
+
+  /// Menstruation length on the ring: the backend average, or the default.
+  /// Capped so at least [CycleConfig.minFollicularDays] remain before the
+  /// ovulation phase.
+  int get periodLength {
+    final maxPeriodLength =
+        _ovulationStartDay - 1 - CycleConfig.minFollicularDays;
+    return (_stats?.averagePeriodLength ?? CycleConfig.defaultPeriodLength)
+        .clamp(1, maxPeriodLength);
+  }
+
+  int get _ovulationDay =>
+      cycleLength - CycleConfig.ovulationDaysBeforeNextPeriod;
+  int get _ovulationStartDay =>
+      _ovulationDay - CycleConfig.ovulationWindowRadius;
+  int get _ovulationEndDay => _ovulationDay + CycleConfig.ovulationWindowRadius;
 
   /// False until the user has logged at least one period day.
   /// The screen shows an empty state in that case.
@@ -83,15 +100,18 @@ class DashboardViewModel extends ChangeNotifier {
   /// ring, so the marker stays on the last day.
   int get markerDay => min(selectedDay, cycleLength);
 
-  List<PhaseRange> get phases {
-    final ovulationDay = cycleLength - 14;
-    return [
-      PhaseRange(CyclePhase.menstruation, 1, periodLength),
-      PhaseRange(CyclePhase.follicular, periodLength + 1, ovulationDay - 2),
-      PhaseRange(CyclePhase.ovulation, ovulationDay - 1, ovulationDay + 1),
-      PhaseRange(CyclePhase.luteal, ovulationDay + 2, cycleLength),
-    ];
-  }
+  /// The four phases back to back, covering day 1 to [cycleLength] without
+  /// gaps. The clamping in [cycleLength] and [periodLength] guarantees that
+  /// every phase has at least one day.
+  ///
+  ///   1 ... periodLength | ... | ovulation day ± radius | ... cycleLength
+  ///   menstruation        follicular   ovulation          luteal
+  List<PhaseRange> get phases => [
+    PhaseRange(CyclePhase.menstruation, 1, periodLength),
+    PhaseRange(CyclePhase.follicular, periodLength + 1, _ovulationStartDay - 1),
+    PhaseRange(CyclePhase.ovulation, _ovulationStartDay, _ovulationEndDay),
+    PhaseRange(CyclePhase.luteal, _ovulationEndDay + 1, cycleLength),
+  ];
 
   CyclePhase phaseOf(int day) =>
       phases.firstWhere((r) => day >= r.startDay && day <= r.endDay).phase;
