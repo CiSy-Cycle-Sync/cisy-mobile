@@ -100,26 +100,11 @@ cd cisy-api
 
 ### 2. Create `.env`
 
-Copy the example file and fill in the values:
+Copy the example file:
 
 ```bash
 cp .env.example .env
 ```
-
-Example `.env` (no real secrets):
-
-```env
-POSTGRES_USER=cisy
-POSTGRES_PASSWORD=change-me
-POSTGRES_DB=cisy
-POSTGRES_HOST=localhost
-POSTGRES_PORT=5432
-
-CLERK_ISSUER=https://example-123.clerk.accounts.dev
-CLERK_JWKS_URL=https://example-123.clerk.accounts.dev/.well-known/jwks.json
-```
-
-`POSTGRES_HOST` is overridden to `db` inside Docker by `docker-compose.yml`, so `localhost` is fine here.
 
 ### 3. Start
 
