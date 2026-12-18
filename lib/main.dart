@@ -17,16 +17,18 @@ Future<void> main() async {
   );
 
   final apiClient = ApiClient();
+  final periodRepository = PeriodRepository(api: apiClient);
 
   // TODO: load period days after login 
   final calendarViewModel = CalendarViewModel(
-    repository: PeriodRepository(api: apiClient),
+    repository: periodRepository,
     //FIXME: accountCreatedAt from backend
     accountCreatedAt: DateTime(2026, 12, 1),
   )..load();
 
   runApp(CisyApp(
     calendarViewModel: calendarViewModel,
+    periodRepository: periodRepository,
     authRepository: AuthRepository(clerk: clerk),
     profileRepository: ProfileRepository(),
   ));
