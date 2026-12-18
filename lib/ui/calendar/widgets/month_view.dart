@@ -10,6 +10,7 @@ class MonthView extends StatelessWidget {
     required this.month,
     required this.today,
     required this.periodDays,
+    required this.unsavedDays,
     required this.isEditing,
     required this.onDayTap,
   });
@@ -17,6 +18,7 @@ class MonthView extends StatelessWidget {
   final DateTime month;
   final DateTime today;
   final Set<DateTime> periodDays;
+  final Set<DateTime> unsavedDays;
   final bool isEditing;
   final void Function(DateTime date) onDayTap;
 
@@ -54,6 +56,7 @@ class MonthView extends StatelessWidget {
               day: date.day,
               isToday: date == today,
               isPeriod: periodDays.contains(date),
+              isUnsaved: unsavedDays.contains(date),
               isEditing: isEditing,
               isFuture: isFuture,
               onTap: isEditing && !isFuture ? () => onDayTap(date) : null,

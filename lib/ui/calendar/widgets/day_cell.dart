@@ -7,6 +7,7 @@ class DayCell extends StatelessWidget {
     required this.day,
     required this.isToday,
     required this.isPeriod,
+    required this.isUnsaved,
     required this.isEditing,
     required this.isFuture,
     required this.onTap,
@@ -15,6 +16,7 @@ class DayCell extends StatelessWidget {
   final int day;
   final bool isToday;
   final bool isPeriod;
+  final bool isUnsaved; // marked in the current edit, not saved yet
   final bool isEditing;
   final bool isFuture;
   final VoidCallback? onTap;
@@ -25,8 +27,8 @@ class DayCell extends StatelessWidget {
     Color textColor = AppColors.primary.withValues(alpha: 0.7);
 
     if (isPeriod) {
-      decoration = const BoxDecoration(
-        color: AppColors.primary,
+      decoration = BoxDecoration(
+        color: isUnsaved ? AppColors.secondary : AppColors.primary,
         shape: BoxShape.circle,
       );
       textColor = Colors.white;

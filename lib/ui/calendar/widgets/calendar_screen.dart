@@ -8,18 +8,47 @@ import "weekday_header.dart";
 
 const _cisyLogo = "assets/images/app_logo.png";
 
-class CalendarScreen extends StatelessWidget {
+class CalendarScreen extends StatefulWidget {
   const CalendarScreen({super.key, required this.viewModel});
 
   final CalendarViewModel viewModel;
 
+  @override
+  State<CalendarScreen> createState() => _CalendarScreenState();
+}
+
+class _CalendarScreenState extends State<CalendarScreen> {
   static const _centerKey = ValueKey("current-month");
 
-  Widget _buildMonth(DateTime month, DateTime today) {
+  CalendarViewModel get viewModel => widget.viewModel;
+
+  @override
+  void initState() {
+    super.initState();
+    viewModel.addListener(_showError);
+    // The first load starts before this screen exists and may already have failed.
+    WidgetsBinding.instance.addPostFrameCallback((_) => _showError());
+  }
+
+  @override
+  void dispose() {
+    viewModel.removeListener(_showError);
+    super.dispose();
+  }
+
+  void _showError() {
+    final message = viewModel.errorMessage;
+    if (message == null || !mounted) return;
+    viewModel.clearError();
+    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(message)));
+  }
+
+  Widget _buildMonth(DateTime month, DateTime today, Set<DateTime> unsavedDays) {
     return MonthView(
       month: month,
       today: today,
       periodDays: viewModel.periodDays,
+      unsavedDays: unsavedDays,
       isEditing: viewModel.isEditing,
       onDayTap: viewModel.toggleDay,
     );
@@ -33,6 +62,8 @@ class CalendarScreen extends StatelessWidget {
         final today = viewModel.today;
         final currentMonth = viewModel.currentMonth;
         final pastMonthCount = viewModel.pastMonthCount;
+        // Computed once per build instead of once per month.
+        final unsavedDays = viewModel.unsavedDays;
 
         return Scaffold(
           backgroundColor: Colors.white,
@@ -64,6 +95,7 @@ class CalendarScreen extends StatelessWidget {
                 itemBuilder: (context, index) => _buildMonth(
                   DateTime(currentMonth.year, currentMonth.month - index - 1),
                   today,
+                  unsavedDays,
                 ),
               ),
               SliverList.builder(
@@ -72,6 +104,7 @@ class CalendarScreen extends StatelessWidget {
                 itemBuilder: (context, index) => _buildMonth(
                   DateTime(currentMonth.year, currentMonth.month + index),
                   today,
+                  unsavedDays,
                 ),
               ),
               const SliverToBoxAdapter(child: SizedBox(height: 100)),

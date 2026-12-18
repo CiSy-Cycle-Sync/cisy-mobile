@@ -23,10 +23,14 @@ class CalendarViewModel extends ChangeNotifier {
   Set<DateTime> _savedPeriodDays = {};
   bool _isEditing = false;
   bool _isLoading = false;
+  String? _errorMessage; // shown once by the screen, then cleared
 
   Set<DateTime> get periodDays => UnmodifiableSetView(_periodDays);
+  // Days marked in the current edit but not saved yet.
+  Set<DateTime> get unsavedDays => _periodDays.difference(_savedPeriodDays);
   bool get isEditing => _isEditing;
   bool get isLoading => _isLoading;
+  String? get errorMessage => _errorMessage;
   bool get hasChanges =>
       _periodDays.length != _savedPeriodDays.length ||
       !_periodDays.containsAll(_savedPeriodDays);
@@ -61,6 +65,8 @@ class CalendarViewModel extends ChangeNotifier {
         ..clear()
         ..addAll(days);
       _savedPeriodDays = {...days};
+    } catch (e) {
+      _errorMessage = "Your period days couldn't be loaded.";
     } finally {
       _isLoading = false;
       notifyListeners();
@@ -103,11 +109,17 @@ class CalendarViewModel extends ChangeNotifier {
       ]);
       _savedPeriodDays = {..._periodDays};
       _isEditing = false;
+    } catch (e) {
+      // Stay in edit mode with the changes, so the user can simply retry.
+      _errorMessage = "Your changes couldn't be saved. Please try again.";
     } finally {
       _isLoading = false;
       notifyListeners();
     }
   }
+
+  // No notifyListeners: the message was already shown, nothing to redraw.
+  void clearError() => _errorMessage = null;
 
   static DateTime _monthOf(DateTime date) => DateTime(date.year, date.month);
 
