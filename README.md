@@ -233,12 +233,11 @@ Passwords must have at least 8 characters. Clerk also rejects passwords that app
 
 1. Start the backend, then the app.
 2. Go through the onboarding pages and choose **Sign up**.
-3. Enter name, birth date, country, a `+clerk_test` email and a password, then enter `424242`.
+3. Enter name, birth date, country, a `+clerk_test` email and a password, then enter `424242`. (example: doe+clerk_test@example.com password: Cisy-test-2026!)
 4. The calendar opens. Tap **Edit**, mark some period days and save.
 5. Open the dashboard from the calendar to see the cycle ring and average cycle length (needs at least two logged periods).
 6. Open **Profile**: name, birth date, country and email are shown. Edit and save, then restart the app to see that the changes were stored.
 7. **Change password** from the profile, then log out and log in with the new password.
-8. Sign up a second user and check that the first user's data is not visible.
 
 ### Backend tests with Postman
 
@@ -298,34 +297,3 @@ lib/
     ├── profile/               # Profile, change password
     └── core/                  # Theme, colors, shared widgets
 ```
-
-## Known limitations
-
-- **Device Trust is turned off in Clerk.** With Device Trust on, Clerk asks for an extra email code when someone signs in from a new device. The app does not have a screen for this second step yet, so sign-in would fail. It has to be turned back on, together with that screen, before a real release.
-- **Profile can be missing after sign up.** The profile is created with `POST /users/me` right after the email code is verified. If this request fails (for example when the backend is not running), the account exists in Clerk but has no profile, and the profile tab shows "Profile could not be loaded". A "complete your profile" screen is planned. For testing, make sure the backend runs before signing up.
-- **No "Forgot password".** The link on the login screen is not connected yet. Passwords can only be changed while signed in.
-- **Email and password sign-in only.** Google and Apple sign-in are not implemented.
-- **Email can't be changed** in the app, because it is the account identity in Clerk.
-- **No foreign key between `period_days` and `users`.** Old test data used made-up user ids. Linking the tables is planned in a separate migration.
-- **Simplified cycle model.** Phases on the dashboard are based on a 28-day cycle. Predictions are not personalised yet.
-- **Onboarding layout.** On some screen sizes the text on the luteal phase page overlaps the "Let's Sync!" button.
-- **Local development only.** The backend is not deployed. It runs over plain http on the local machine.
-- **iOS on a physical device is not configured.** The bundle id is still the Flutter default and no signing team is set.
-- **macOS desktop is not supported.** A macOS build fails because the passkeys plugin used by Clerk needs macOS 13.5 or newer. Choose an Android or iOS device when `flutter run` asks.
-- **Clerk Flutter SDK is in beta.** Breaking changes are possible, which is why its version is pinned.
-- **Short-lived tokens.** Clerk session tokens expire after about 60 seconds. The app fetches a fresh token for every request, but manual API testing with Postman needs a fresh token each time.
-
----
-
-## Troubleshooting
-
-| Problem | Cause and fix |
-|---|---|
-| "Email or password is incorrect" although the password is right | Device Trust is still on in Clerk, or the password is in a known data breach. See [Clerk setup](#clerk-setup) and [Testing the app](#testing-the-app). |
-| Sign-in stays stuck after changing Clerk settings | An unfinished sign-in attempt is cached on the device. Clear the app storage (Android: App info → Storage → Clear storage) or reinstall the app. |
-| "Your period days couldn't be loaded" / "Profile could not be loaded" | The backend is not running or not reachable. Check `docker compose ps` and `docker compose logs api`. |
-| Backend log shows `401` | `CLERK_ISSUER` or `CLERK_JWKS_URL` is wrong. The issuer must match the Frontend API URL exactly, without a trailing slash. Recreate the container after changing `.env`. |
-| Backend log shows `404` for `/users/me` | The user has no profile (see [Known limitations](#known-limitations)). Sign up with a new test email. |
-| `connect ECONNREFUSED 127.0.0.1:8000` | The API container failed to start. Check `docker compose logs api --tail 50`. |
-| `flutter run` only offers macOS or Chrome | No emulator or simulator is running. Start one first (see [Running the mobile app](#running-the-mobile-app)). |
-| `pod: command not found` | Install CocoaPods: `brew install cocoapods` |
