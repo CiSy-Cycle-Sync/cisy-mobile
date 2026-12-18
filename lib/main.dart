@@ -16,20 +16,30 @@ Future<void> main() async {
     ),
   );
 
-  final apiClient = ApiClient();
+  final authRepository = AuthRepository(clerk: clerk);
+  final apiClient = ApiClient(tokenProvider: authRepository.getToken);
   final periodRepository = PeriodRepository(api: apiClient);
 
-  // TODO: load period days after login 
   final calendarViewModel = CalendarViewModel(
     repository: periodRepository,
     //FIXME: accountCreatedAt from backend
     accountCreatedAt: DateTime(2026, 12, 1),
-  )..load();
+  );
+
+  void loadCalendarIfLoggedIn() {
+    if (authRepository.isLoggedIn) calendarViewModel.load();
+  }
+
+  authRepository.addListener(loadCalendarIfLoggedIn);
+  loadCalendarIfLoggedIn();
 
   runApp(CisyApp(
     calendarViewModel: calendarViewModel,
     periodRepository: periodRepository,
-    authRepository: AuthRepository(clerk: clerk),
-    profileRepository: ProfileRepository(),
+    authRepository: authRepository,
+    profileRepository: ProfileRepository(
+      api: apiClient,
+      authRepository: authRepository,
+    ),
   ));
 }

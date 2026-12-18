@@ -6,6 +6,7 @@ import "package:go_router/go_router.dart";
 
 import "../data/repositories/auth_repository.dart";
 import "../data/repositories/period_repository.dart";
+import "../data/repositories/profile_repository.dart";
 import "../ui/auth/view_models/login_view_model.dart";
 import "../ui/auth/view_models/signup_view_model.dart";
 import "../ui/auth/widgets/auth_screen.dart";
@@ -25,6 +26,7 @@ GoRouter createRouter({
   required AuthRepository authRepository,
   required CalendarViewModel calendarViewModel,
   required PeriodRepository periodRepository,
+  required ProfileRepository profileRepository,
   required ProfileViewModel profileViewModel,
 }) {
   return GoRouter(
@@ -47,7 +49,10 @@ GoRouter createRouter({
         path: Routes.auth, // /auth oder /auth?tab=signup
         builder: (context, state) => AuthScreen(
           loginViewModel: LoginViewModel(authRepository: authRepository),
-          signupViewModel: SignupViewModel(authRepository: authRepository),
+          signupViewModel: SignupViewModel(
+            authRepository: authRepository,
+            profileRepository: profileRepository,
+          ),
           initialTab: state.uri.queryParameters["tab"] == "signup" ? 1 : 0,
         ),
       ),

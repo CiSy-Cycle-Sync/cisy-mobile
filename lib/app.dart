@@ -33,12 +33,13 @@ class _CisyAppState extends State<CisyApp> {
       ProfileViewModel(
         repository: widget.profileRepository,
         authRepository: widget.authRepository,
-      )..load();
+      );
 
   late final GoRouter _router = createRouter(
     authRepository: widget.authRepository,
     calendarViewModel: widget.calendarViewModel,
     periodRepository: widget.periodRepository,
+    profileRepository: widget.profileRepository,
     profileViewModel: _profileViewModel,
   );
 
