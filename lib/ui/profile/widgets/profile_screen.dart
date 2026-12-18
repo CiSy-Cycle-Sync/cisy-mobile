@@ -31,7 +31,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
   void initState() {
     super.initState();
     widget.viewModel.addListener(_syncControllers);
-    _syncControllers();
+    widget.viewModel.load();
   }
 
   @override
@@ -127,7 +127,24 @@ class _ProfileScreenState extends State<ProfileScreen> {
             ],
           ),
           body: !hasProfile
-              ? const Center(child: CircularProgressIndicator())
+              ? Center(
+                  child: viewModel.errorMessage == null
+                      ? const CircularProgressIndicator()
+                      : Column(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Text(viewModel.errorMessage!),
+                            const SizedBox(height: 8),
+                            TextButton(
+                              onPressed: viewModel.load,
+                              style: TextButton.styleFrom(
+                                foregroundColor: AppColors.primary,
+                              ),
+                              child: const Text("Try again"),
+                            ),
+                          ],
+                        ),
+                )
               : SingleChildScrollView(
                   padding: const EdgeInsets.all(24),
                   child: Form(

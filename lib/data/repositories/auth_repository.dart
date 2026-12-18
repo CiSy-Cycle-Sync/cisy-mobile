@@ -19,6 +19,14 @@ class AuthRepository extends ChangeNotifier {
 
   String? get userId => _clerk.user?.id;
 
+  String? get email => _clerk.user?.email;
+
+  Future<String?> getToken() async {
+    if (!isLoggedIn) return null;
+    final token = await _clerk.sessionToken();
+    return token.jwt;
+  }
+
   Future<void> login({required String email, required String password}) async {
     try {
       await _clerk.attemptSignIn(
@@ -30,9 +38,6 @@ class AuthRepository extends ChangeNotifier {
       debugPrint("CLERK ERROR: $e");
       throw const AuthException("Email or password is incorrect");
     }
-
-    debugPrint("SIGNED IN: ${_clerk.isSignedIn}");
-    debugPrint("SIGN IN STATE: ${_clerk.signIn}");
 
     if (!_clerk.isSignedIn) {
       throw const AuthException("Email or password is incorrect");

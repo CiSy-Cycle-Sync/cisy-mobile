@@ -7,12 +7,14 @@ class UserProfile {
     required this.email,
     required this.dateOfBirth,
     required this.country,
+    required this.createdAt,
   });
 
   final String name;
   final String email;
   final DateTime dateOfBirth;
   final String country;
+  final DateTime createdAt;
 
   UserProfile copyWith({
     String? name,
@@ -24,6 +26,7 @@ class UserProfile {
       email: email,
       dateOfBirth: dateOfBirth ?? this.dateOfBirth,
       country: country ?? this.country,
+      createdAt: createdAt
     );
   }
 }

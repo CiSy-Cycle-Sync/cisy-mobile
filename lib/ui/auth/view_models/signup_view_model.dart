@@ -1,18 +1,26 @@
 import "package:material_ui/material_ui.dart";
 
 import "../../../data/repositories/auth_repository.dart";
+import "../../../data/repositories/profile_repository.dart";
 
 class SignupViewModel extends ChangeNotifier {
-  SignupViewModel({required this._authRepository});
+  SignupViewModel({
+    required this._authRepository,
+    required this._profileRepository,
+  });
 
   static const minPasswordLength = 8;
 
   final AuthRepository _authRepository;
+  final ProfileRepository _profileRepository;
 
   bool _isLoading = false;
   bool _awaitingCode = false;
   String? _errorMessage;
   String? _infoMessage;
+  String? _name;
+  DateTime? _birthDate;
+  String? _country;
 
   bool get isLoading => _isLoading;
   bool get awaitingCode => _awaitingCode;
@@ -29,6 +37,9 @@ class SignupViewModel extends ChangeNotifier {
     _isLoading = true;
     _errorMessage = null;
     _infoMessage = null;
+    _name = name;
+    _birthDate = birthDate;
+    _country = country;
     notifyListeners();
 
     try {
@@ -55,6 +66,11 @@ class SignupViewModel extends ChangeNotifier {
 
     try {
       await _authRepository.verifySignupCode(code);
+      await _profileRepository.createProfile(
+        name: _name!,
+        dateOfBirth: _birthDate!,
+        country: _country!,
+      );
     } on AuthException catch (e) {
       _errorMessage = e.message;
     } catch (e) {

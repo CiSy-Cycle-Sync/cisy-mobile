@@ -3,20 +3,21 @@ import "dart:collection";
 import "package:material_ui/material_ui.dart";
 
 import "../../data/repositories/period_repository.dart";
+import "../../data/repositories/profile_repository.dart";
 
 class CalendarViewModel extends ChangeNotifier {
   CalendarViewModel({
     required this._repository,
-    required this.accountCreatedAt,
+    required this._profileRepository,
   });
 
   static const monthsBeforeSignup = 12;
   static const monthsAhead = 18;
 
   final PeriodRepository _repository;
+  final ProfileRepository _profileRepository;
 
-  //FIXME: accountCreatedAt needed from backend
-  final DateTime accountCreatedAt;
+  DateTime _accountCreatedAt = DateTime.now();
 
   final Set<DateTime> _periodDays = {};
   // State as last loaded from / saved to the backend, used to send only changes.
@@ -25,6 +26,7 @@ class CalendarViewModel extends ChangeNotifier {
   bool _isLoading = false;
   String? _errorMessage; // shown once by the screen, then cleared
 
+  DateTime get accountCreatedAt => _accountCreatedAt;
   Set<DateTime> get periodDays => UnmodifiableSetView(_periodDays);
   // Days marked in the current edit but not saved yet.
   Set<DateTime> get unsavedDays => _periodDays.difference(_savedPeriodDays);
@@ -58,6 +60,12 @@ class CalendarViewModel extends ChangeNotifier {
   Future<void> load() async {
     _isLoading = true;
     notifyListeners();
+
+    try {
+      _accountCreatedAt = (await _profileRepository.getProfile()).createdAt;
+    } catch (e) {
+      _accountCreatedAt = DateTime.now();
+    }
 
     try {
       final days = await _repository.getPeriodDays();

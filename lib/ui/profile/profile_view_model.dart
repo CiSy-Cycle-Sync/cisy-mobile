@@ -16,17 +16,22 @@ class ProfileViewModel extends ChangeNotifier {
   UserProfile? _profile;
   bool _isLoading = false;
   bool _isEditing = false;
+  String? _errorMessage;
 
   UserProfile? get profile => _profile;
   bool get isLoading => _isLoading;
   bool get isEditing => _isEditing;
+  String? get errorMessage => _errorMessage;
 
   Future<void> load() async {
     _isLoading = true;
+    _errorMessage = null;
     notifyListeners();
 
     try {
       _profile = await _repository.getProfile();
+    } catch (e) {
+      _errorMessage = "Profile could not be loaded";
     } finally {
       _isLoading = false;
       notifyListeners();
@@ -60,6 +65,7 @@ class ProfileViewModel extends ChangeNotifier {
   // The router redirects to onboarding once the user is logged out
   Future<void> logout() async {
     _isEditing = false;
+    _profile = null;
     await _authRepository.logout();
   }
 
