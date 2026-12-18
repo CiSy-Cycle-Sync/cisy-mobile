@@ -21,7 +21,7 @@ class LutealPage extends StatelessWidget {
       details: const [
         ("Hormones", "Progesterone rises, then both hormones drop"),
         ("Symptoms", "Bloating, breast tenderness, mood changes"),
-        ("Also common", "Migraines before the period, trouble sleeping, acne"),
+        ("Also common", "Migraines, trouble sleeping, acne"),
       ],
       action: SizedBox(
         height: 44,
