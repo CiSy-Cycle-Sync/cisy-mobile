@@ -1,3 +1,4 @@
+import "package:cisy_mobile/ui/core/themes/app_colors.dart";
 import "package:go_router/go_router.dart";
 import "package:material_ui/material_ui.dart";
 
@@ -32,12 +33,12 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     (offset) => LutealPage(pageOffset: offset, onFinish: _finish),
   ];
 
-  final List<Color> _backgrounds = [
+   final List<Color> _backgrounds = [
     Colors.white,
-    CyclePhase.menstruation.color,
-    CyclePhase.follicular.color,
-    CyclePhase.ovulation.color,
-    CyclePhase.luteal.color,
+    AppColors.menstruation,
+    AppColors.follicular,
+    AppColors.ovulation,
+    AppColors.luteal,
   ];
 
   void _nextPage() {
