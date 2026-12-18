@@ -1,6 +1,7 @@
 import "package:cisy_mobile/ui/dashboard/widgets/cycle_length_card.dart";
 import "package:material_ui/material_ui.dart";
 
+import "../../core/reusable_components/continue_btn.dart";
 import "../../core/themes/app_colors.dart";
 import "../../core/themes/app_text_styles.dart";
 import "../dashboard_view_model.dart";
@@ -25,6 +26,11 @@ class DashboardScreen extends StatelessWidget {
           body: SafeArea(
             child: viewModel.isLoading
                 ? const Center(child: CircularProgressIndicator())
+                : viewModel.errorMessage != null
+                ? _ErrorState(
+                    message: viewModel.errorMessage!,
+                    onRetry: viewModel.load,
+                  )
                 : Padding(
                     padding: const EdgeInsets.fromLTRB(24, 8, 24, 24),
                     child: Column(
@@ -171,6 +177,45 @@ class _NoDataInfo extends StatelessWidget {
             textAlign: TextAlign.center,
             style: TextStyle(fontSize: 14, color: Colors.grey.shade600),
           ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Shown instead of the dashboard when loading the cycle data failed.
+class _ErrorState extends StatelessWidget {
+  const _ErrorState({required this.message, required this.onRetry});
+
+  final String message;
+  final VoidCallback onRetry;
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.all(24),
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          const Icon(Icons.cloud_off, size: 48, color: AppColors.primary),
+          const SizedBox(height: 16),
+          Text(
+            message,
+            textAlign: TextAlign.center,
+            style: AppTextStyles.heading1.copyWith(
+              fontSize: 20,
+              height: 1.3,
+              color: Colors.black87,
+            ),
+          ),
+          const SizedBox(height: 8),
+          Text(
+            "Check your connection and try again.",
+            textAlign: TextAlign.center,
+            style: TextStyle(fontSize: 14, color: Colors.grey.shade600),
+          ),
+          const SizedBox(height: 24),
+          ContinueButton(label: "Try again", onPressed: onRetry),
         ],
       ),
     );

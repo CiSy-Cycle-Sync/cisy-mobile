@@ -24,10 +24,14 @@ class DashboardViewModel extends ChangeNotifier {
   bool _isLoading = false;
   int? _selectedDay; // null = today
 
+  String? _errorMessage; // set when the last load failed
+
   bool get isLoading => _isLoading;
+  String? get errorMessage => _errorMessage;
 
   Future<void> load() async {
     _isLoading = true;
+    _errorMessage = null;
     notifyListeners();
 
     try {
@@ -36,6 +40,8 @@ class DashboardViewModel extends ChangeNotifier {
         today: DateTime(now.year, now.month, now.day),
         cycles: CycleConfig.cyclesForAverage,
       );
+    } catch (e) {
+      _errorMessage = "Your cycle data couldn't be loaded.";
     } finally {
       _isLoading = false;
       notifyListeners();
