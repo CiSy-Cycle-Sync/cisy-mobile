@@ -20,13 +20,9 @@ Authentication is handled by [Clerk](https://clerk.com). Passwords and emails ar
 3. [Clerk setup](#clerk-setup)
 4. [Running the backend](#running-the-backend)
 5. [Running the mobile app](#running-the-mobile-app)
-6. [Environment variables](#environment-variables)
 7. [Testing the app](#testing-the-app)
 8. [API overview](#api-overview)
 9. [Project structure](#project-structure)
-10. [Known limitations](#known-limitations)
-11. [Troubleshooting](#troubleshooting)
-
 ---
 
 ## Target platforms
